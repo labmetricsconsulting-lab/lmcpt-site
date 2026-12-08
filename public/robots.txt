@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /kabinet/
+
+Sitemap: https://lmcpt.uz/sitemap.xml
+Host: lmcpt.uz

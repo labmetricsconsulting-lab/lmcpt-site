@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaxsiy kabinet — LMC PT</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="/logo-nav.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6ff,#070b24);--ink:light-dark(#0a1030,#eef1ff);--mute:light-dark(#4b5578,#a9b3d6);--line:light-dark(#d5dcf5,#222b5c);--panel:light-dark(#eef2ff,#0e1438);--card:light-dark(#ffffff,#111943);--cob:#3355ff;--aq:#12b8a4;--cor:#e8386a;--sun:#b7791f;--ok:light-dark(#0a7d6e,#22e1c9);--bad:light-dark(#c2224f,#ff6f8b);--warn:light-dark(#8a5a00,#ffd23f)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Onest,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Geologica,sans-serif;margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(22px,3.4vw,30px);font-weight:800}h2{font-size:20px;font-weight:700}h3{font-size:17px;font-weight:700}
+a{color:var(--cob)}p{margin:0}
+.top{position:sticky;top:0;z-index:5;background:#070b24;color:#eef1ff;border-bottom:1px solid #222b5c}
+.top>div{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:700 17px Geologica,sans-serif;margin-inline-end:auto}
+.brand img{width:40px;height:40px}
+.bn{display:grid;gap:3px;line-height:1.1}.bn b{font:800 15.5px Geologica,sans-serif;letter-spacing:.035em;white-space:nowrap}.bn i{font:600 10.5px Onest,sans-serif;font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:#7fe9dc;white-space:nowrap}
+@media(max-width:520px){.bn b{font-size:13px}.bn i{font-size:8.4px;letter-spacing:.05em}}
+.top select,.top button{font:500 14px Onest,sans-serif;color:#eef1ff;background:#111943;border:1px solid #2b3670;border-radius:10px;padding:8px 12px;cursor:pointer}
+.top select{width:auto}
+.top .who{font-size:13.5px;color:#a9b3d6;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1120px;margin:0 auto;padding:26px 18px 80px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.tabs button{all:unset;cursor:pointer;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font:600 15px Onest,sans-serif}
+.tabs button[aria-selected=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.tabs button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3355ff77;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+label{display:grid;gap:6px;font:600 13.5px Onest,sans-serif;color:var(--mute)}
+input,select,textarea{font:400 16px Onest,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%;min-width:0}
+textarea{min-height:88px;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--cob)}
+input[disabled],select[disabled],textarea[disabled]{opacity:.7}
+.btn{font:600 15px Onest,sans-serif;border:1px solid var(--cob);background:var(--cob);color:#fff;border-radius:12px;padding:11px 18px;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.d{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn.s{padding:7px 12px;font-size:13.5px;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font:600 12.5px Onest,sans-serif;border:1px solid currentColor;white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}.tag.mu{color:var(--mute)}
+.mu{color:var(--mute)}.sm{font-size:14px}
+.note{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14.5px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px Onest,sans-serif;color:var(--mute);background:var(--panel);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td input,td select{padding:7px 9px;font-size:14.5px;min-width:84px}
+.auth{max-width:520px;margin:6vh auto 0}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14.5px}.dl dt{color:var(--mute)}.dl dd{margin:0}
+#toast{position:fixed;inset-inline:0;bottom:22px;display:flex;justify-content:center;pointer-events:none;z-index:9}
+#toast div{background:#0a1030;color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;max-width:92vw;box-shadow:0 10px 30px #0006;border:1px solid #2b3670}
+#toast div.e{background:#5c0f27;border-color:#e8386a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.stack{display:grid;gap:14px}
+@media(max-width:560px){main{padding:18px 12px 70px}.card{padding:16px}.top .who{display:none}}
+
+.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:34px 38px;max-width:820px;margin:0 auto;font:15px/1.55 Georgia,"Times New Roman",serif;box-shadow:0 10px 30px rgba(10,20,60,.12)}
+.paper .ph{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px;font:600 12.5px/1.35 system-ui,sans-serif}
+.paper .ph img{width:44px;height:44px;flex:none}.paper .ph div{flex:1}.paper .ph span{font-weight:400;white-space:nowrap}
+.paper .pb{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper .pb b.tt{display:block;text-align:center;font-size:17px;letter-spacing:.02em;margin-bottom:6px}
+.stamp{margin-top:26px;border:2px solid #1d3fb8;border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:center;font:13px/1.5 system-ui,sans-serif;color:#10245f}
+.stamp b.st{display:block;font-size:13.5px;letter-spacing:.08em;color:#1d3fb8;margin-bottom:6px}
+.stamp code{font:12px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:#111}
+.stamp .qr svg{display:block;width:112px;height:112px}
+.dlist{display:grid;gap:0}.dlist .row{padding:11px 0;border-top:1px solid var(--line)}.dlist .row:first-child{border-top:0}
+.dform{max-width:820px;margin:18px auto 0}
+.chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:500}.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+@media(max-width:560px){.paper{padding:20px 16px}.stamp{grid-template-columns:1fr}}
+@media print{body{background:#fff!important}.top,.tabs,#toast,.np,h1,main>p,main>.note,main>.card{display:none!important}main{padding:0!important;max-width:none!important}.paper{border:0;box-shadow:none;max-width:none;padding:0}.stamp{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <a class="brand" href="/"><img src="/logo-nav.svg" alt=""><span class="bn"><b>LABMETRICS CONSULTING</b><i id="bns"></i></span></a>
+  <span class="who" id="who"></span>
+  <select id="lng" aria-label="Til"><option value="uz">O‘zbekcha</option><option value="oz">Ўзбекча</option><option value="ru">Русский</option><option value="en">English</option></select>
+  <button id="out" hidden></button>
+</div></header>
+<main id="app" aria-live="polite"></main>
+<div id="toast" role="status"></div>
+<script src="supabase.js"></script>
+<script src="qr.js"></script>
+<script>
+"use strict";
+const SBU="https://qlsmoyatxaxuqvzmcjkx.supabase.co",SBK="sb_publishable_JFnTsjVTVlu9hIO3XVCTjw_WrWCDQXz";
+const K={
+ bnS:["Malakani tekshirish provayderi","Малакани текшириш провайдери","Провайдер проверки квалификации","Proficiency testing provider"],
+ title:["Shaxsiy kabinet","Шахсий кабинет","Личный кабинет","Participant portal"],
+ in:["Kirish","Кириш","Вход","Sign in"],reg:["Ro‘yxatdan o‘tish","Рўйхатдан ўтиш","Регистрация","Register"],out:["Chiqish","Чиқиш","Выйти","Sign out"],
+ email:["E-mail","E-mail","E-mail","E-mail"],pass:["Parol","Парол","Пароль","Password"],pass8:["Parol (kamida 8 belgi)","Парол (камида 8 белги)","Пароль (не менее 8 символов)","Password (at least 8 characters)"],
+ org:["Tashkilot nomi","Ташкилот номи","Наименование организации","Organisation"],inn:["STIR (INN), 9 raqam","СТИР (ИНН), 9 рақам","ИНН, 9 цифр","Tax ID (INN), 9 digits"],lab:["Laboratoriya nomi","Лаборатория номи","Наименование лаборатории","Laboratory"],
+ person:["Mas’ul shaxs (F.I.Sh.)","Масъул шахс (Ф.И.Ш.)","Ответственное лицо (Ф.И.О.)","Contact person"],phone:["Telefon","Телефон","Телефон","Phone"],region:["Hudud (shahar/viloyat)","Ҳудуд (шаҳар/вилоят)","Регион (город/область)","Region (city)"],
+ agree:["Ko‘rsatilgan ma’lumotlarim ariza va raundlarni yuritish maqsadida LABMETRICS CONSULTING tomonidan qayta ishlanishiga roziman.","Кўрсатилган маълумотларим ариза ва раундларни юритиш мақсадида LABMETRICS CONSULTING томонидан қайта ишланишига розиман.","Согласен на обработку указанных данных LABMETRICS CONSULTING в целях рассмотрения заявок и проведения туров.","I agree that LABMETRICS CONSULTING processes these data to handle applications and run rounds."],
+ forgot:["Parolni unutdingizmi? info@lmcpt.uz manziliga yozing — vaqtinchalik parol beramiz.","Паролни унутдингизми? info@lmcpt.uz манзилига ёзинг — вақтинчалик парол берамиз.","Забыли пароль? Напишите на info@lmcpt.uz — выдадим временный пароль.","Forgot your password? Write to info@lmcpt.uz and we will issue a temporary one."],
+ pendT:["Ro‘yxatdan o‘tdingiz","Рўйхатдан ўтдингиз","Вы зарегистрированы","You are registered"],
+ pend:["Ma’lumotlaringiz tekshirilmoqda. Tasdiqlangach, raundlarga ariza bera olasiz. Odatda 1–2 ish kuni ichida.","Маълумотларингиз текширилмоқда. Тасдиқлангач, раундларга ариза бера оласиз. Одатда 1–2 иш куни ичида.","Ваши данные проверяются. После подтверждения вы сможете подавать заявки на туры. Обычно в течение 1–2 рабочих дней.","Your details are being checked. Once confirmed you can apply for rounds, usually within 1–2 working days."],
+ blocked:["Kabinetingiz vaqtincha to‘xtatilgan. info@lmcpt.uz ga murojaat qiling.","Кабинетингиз вақтинча тўхтатилган. info@lmcpt.uz га мурожаат қилинг.","Ваш кабинет временно приостановлен. Обратитесь на info@lmcpt.uz.","Your account is suspended. Please contact info@lmcpt.uz."],
+ tD:["Hujjatlar","Ҳужжатлар","Документы","Documents"],aD:["Hujjatlar","Ҳужжатлар","Документы","Documents"],
+ dIntro:["Qog‘oz va skanersiz: hujjat kabinetdagi ma’lumotlardan tuziladi, siz uni o‘qib, elektron tasdiqlaysiz. Tasdiqlangan hujjat o‘zgartirilmaydi.","Қоғоз ва сканерсиз: ҳужжат кабинетдаги маълумотлардан тузилади, сиз уни ўқиб, электрон тасдиқлайсиз. Тасдиқланган ҳужжат ўзгартирилмайди.","Без бумаги и сканов: документ формируется из данных кабинета, вы читаете его и подтверждаете электронно. Подтверждённый документ не изменяется.","No paper, no scans: each document is built from your portal data; you read it and confirm it electronically. A confirmed document cannot be changed."],
+ dk:{ariza:["Ishtirok uchun ariza","Иштирок учун ариза","Заявка на участие","Application to participate"],yoriqnoma:["Yo‘riqnoma bilan tanishuv varaqasi","Йўриқнома билан танишув варақаси","Лист ознакомления с инструкцией","Acknowledgement of instructions"],maxfiylik:["Maxfiylik va xolislik majburiyati","Махфийлик ва холислик мажбурияти","Обязательство о конфиденциальности и беспристрастности","Confidentiality and fair-play undertaking"],qabul:["Namunani qabul qilish dalolatnomasi","Намунани қабул қилиш далолатномаси","Акт приёма образца","Sample receipt record"]},
+ dSigned:["Tasdiqlangan","Тасдиқланган","Подтверждён","Confirmed"],dNot:["Tasdiqlanmagan","Тасдиқланмаган","Не подтверждён","Not confirmed"],dOpen:["Ochish","Очиш","Открыть","Open"],dBack:["← Ro‘yxatga qaytish","← Рўйхатга қайтиш","← К списку","← Back to list"],
+ dLater:["Namunalar jo‘natilgach ochiladi","Намуналар жўнатилгач очилади","Откроется после отправки образцов","Opens once samples are shipped"],
+ dWho:["Tasdiqlovchi F.I.Sh.","Тасдиқловчи Ф.И.Ш.","Ф.И.О. подтверждающего","Full name of the person confirming"],dPos:["Lavozimi","Лавозими","Должность","Position"],
+ dRecv:["Namuna qabul qilingan sana","Намуна қабул қилинган сана","Дата получения образца","Date sample received"],dCond:["Namuna holati","Намуна ҳолати","Состояние образца","Sample condition"],dC1:["Butun, shikastlanmagan","Бутун, шикастланмаган","Целый, без повреждений","Intact, undamaged"],dC0:["Shikastlangan / shubhali","Шикастланган / шубҳали","Повреждён / вызывает сомнения","Damaged / doubtful"],
+ dTemp:["Qabul paytidagi harorat, °C (ixtiyoriy)","Қабул пайтидаги ҳарорат, °C (ихтиёрий)","Температура при получении, °C (необязательно)","Temperature on receipt, °C (optional)"],dQty:["Namunalar soni","Намуналар сони","Количество образцов","Number of samples"],dRem:["Izoh (ixtiyoriy)","Изоҳ (ихтиёрий)","Примечание (необязательно)","Remarks (optional)"],
+ dAgree:["Hujjat matni bilan tanishdim, ma’lumotlar to‘g‘riligini tasdiqlayman va tashkilot nomidan tasdiqlash vakolatiga egaman.","Ҳужжат матни билан танишдим, маълумотлар тўғрилигини тасдиқлайман ва ташкилот номидан тасдиқлаш ваколатига эгаман.","С текстом документа ознакомлен(а), достоверность сведений подтверждаю и уполномочен(а) подтверждать от имени организации.","I have read this document, confirm that the information is correct and am authorised to confirm on behalf of the organisation."],
+ dGo:["Elektron tasdiqlash","Электрон тасдиқлаш","Подтвердить электронно","Confirm electronically"],dPrint:["Chop etish / PDF","Чоп этиш / PDF","Печать / PDF","Print / PDF"],
+ dQ:["Tasdiqlangach hujjatni o‘zgartirib bo‘lmaydi. Davom etasizmi?","Тасдиқлангач ҳужжатни ўзгартириб бўлмайди. Давом этасизми?","После подтверждения документ нельзя изменить. Продолжить?","A confirmed document cannot be changed. Continue?"],
+ dStamp:["ELEKTRON TASDIQLANGAN","ЭЛЕКТРОН ТАСДИҚЛАНГАН","ПОДТВЕРЖДЕНО ЭЛЕКТРОННО","CONFIRMED ELECTRONICALLY"],dWhen:["Sana va vaqt","Сана ва вақт","Дата и время","Date and time"],dCode:["Tekshirish kodi","Текшириш коди","Код проверки","Verification code"],dHash:["SHA-256 izi","SHA-256 изи","Отпечаток SHA-256","SHA-256 fingerprint"],
+ dVer:["Haqiqiyligini tekshirish: lmcpt.uz/kabinet/?v=","Ҳақиқийлигини текшириш: lmcpt.uz/kabinet/?v=","Проверка подлинности: lmcpt.uz/kabinet/?v=","Verify at: lmcpt.uz/kabinet/?v="],
+ dProv:["«LABMETRICS CONSULTING» MChJ — malakani tekshirish provayderi · O‘ZAK.MP.0009","«LABMETRICS CONSULTING» МЧЖ — малакани текшириш провайдери · O‘ZAK.MP.0009","ООО «LABMETRICS CONSULTING» — провайдер проверки квалификации · O‘ZAK.MP.0009","LABMETRICS CONSULTING LLC — proficiency testing provider · O‘ZAK.MP.0009"],
+ dFill:["Profilda tashkilot ma’lumotlarini to‘ldiring (STIR, laboratoriya nomi).","Профилда ташкилот маълумотларини тўлдиринг (СТИР, лаборатория номи).","Заполните данные организации в профиле (ИНН, наименование лаборатории).","Complete your organisation details in the profile (tax ID, laboratory name)."],
+ noD:["Hujjatlar raundga ariza berilgach paydo bo‘ladi.","Ҳужжатлар раундга ариза берилгач пайдо бўлади.","Документы появятся после подачи заявки на тур.","Documents appear once you apply for a round."],
+ vT:["Hujjatni tekshirish","Ҳужжатни текшириш","Проверка документа","Document verification"],vOk:["Hujjat haqiqiy: bu kod bilan elektron tasdiq tizimda qayd etilgan.","Ҳужжат ҳақиқий: бу код билан электрон тасдиқ тизимда қайд этилган.","Документ подлинный: электронное подтверждение с этим кодом зарегистрировано в системе.","The document is genuine: an electronic confirmation with this code is on record."],vNo:["Bunday kodli hujjat topilmadi.","Бундай кодли ҳужжат топилмади.","Документ с таким кодом не найден.","No document with this code was found."],vCmp:["Qog‘ozdagi SHA-256 izini shu yerdagi bilan solishtiring — to‘liq mos kelishi shart.","Қоғоздаги SHA-256 изини шу ердаги билан солиштиринг — тўлиқ мос келиши шарт.","Сравните отпечаток SHA-256 на документе с указанным здесь — они должны полностью совпадать.","Compare the SHA-256 fingerprint on the document with the one shown here — they must match exactly."],vRound:["Raund","Раунд","Тур","Round"],vKind:["Hujjat turi","Ҳужжат тури","Вид документа","Document type"],vHome:["Kabinetga o‘tish","Кабинетга ўтиш","Перейти в кабинет","Go to the portal"],
+ tR:["Raundlar","Раундлар","Туры","Rounds"],tV:["Natijalar","Натижалар","Результаты","Results"],tH:["Hisobotlar","Ҳисоботлар","Отчёты","Reports"],tP:["Profil","Профил","Профиль","Profile"],
+ noR:["Hozircha e’lon qilingan raund yo‘q.","Ҳозирча эълон қилинган раунд йўқ.","Объявленных туров пока нет.","No rounds announced yet."],
+ apply:["Ariza berish","Ариза бериш","Подать заявку","Apply"],cancel:["Arizani bekor qilish","Аризани бекор қилиш","Отозвать заявку","Withdraw application"],
+ cmt:["Izoh (ixtiyoriy)","Изоҳ (ихтиёрий)","Комментарий (необязательно)","Comment (optional)"],
+ dA:["Ariza muddati","Ариза муддати","Приём заявок до","Apply by"],dS:["Namuna yuborish","Намуна юбориш","Рассылка образцов","Samples sent"],dR:["Natija topshirish","Натижа топшириш","Срок результатов","Results due"],dH:["Hisobot","Ҳисобот","Отчёт","Report"],
+ prm:["Ko‘rsatkichlar","Кўрсаткичлар","Показатели","Parameters"],
+ rs:{draft:["Qoralama","Қоралама","Черновик","Draft"],open:["Ariza qabul qilinmoqda","Ариза қабул қилинмоқда","Приём заявок","Open for applications"],running:["O‘tkazilmoqda","Ўтказилмоқда","Проводится","In progress"],evaluating:["Baholanmoqda","Баҳоланмоқда","Оценивание","Being evaluated"],closed:["Yakunlangan","Якунланган","Завершён","Closed"]},
+ as:{new:["Ariza ko‘rib chiqilmoqda","Ариза кўриб чиқилмоқда","Заявка на рассмотрении","Application under review"],approved:["Ishtirok tasdiqlangan","Иштирок тасдиқланган","Участие подтверждено","Participation confirmed"],rejected:["Rad etilgan","Рад этилган","Отклонена","Declined"]},
+ ps:{pending:["Kutilmoqda","Кутилмоқда","Ожидает","Pending"],approved:["Tasdiqlangan","Тасдиқланган","Подтверждён","Approved"],blocked:["To‘xtatilgan","Тўхтатилган","Приостановлен","Suspended"]},
+ paid:["To‘langan","Тўланган","Оплачено","Paid"],unpaid:["To‘lov kutilmoqda","Тўлов кутилмоқда","Ожидается оплата","Payment pending"],
+ code:["Ishtirokchi kodi","Иштирокчи коди","Код участника","Participant code"],codeN:["Kod maxfiy: hisobotda natijalar faqat kod bilan ko‘rsatiladi.","Код махфий: ҳисоботда натижалар фақат код билан кўрсатилади.","Код конфиденциален: в отчёте результаты указаны только под кодом.","The code is confidential: reports show results by code only."],
+ noV:["Natija kiritish uchun tasdiqlangan ishtirokingiz yo‘q.","Натижа киритиш учун тасдиқланган иштирокингиз йўқ.","Нет подтверждённого участия для ввода результатов.","No confirmed participation to enter results for."],
+ recv:["Namuna qabul qilingan sana","Намуна қабул қилинган сана","Дата получения образца","Sample received on"],sok:["Namuna holati","Намуна ҳолати","Состояние образца","Sample condition"],sok1:["Butun, yaroqli","Бутун, яроқли","Целый, пригоден","Intact, fit for testing"],sok0:["Shikastlangan / shubhali","Шикастланган / шубҳали","Повреждён / сомнителен","Damaged / doubtful"],
+ val:["Natija","Натижа","Результат","Result"],unc:["Kengaytirilgan noaniqlik U (k=2), ixtiyoriy","Кенгайтирилган ноаниқлик U (k=2), ихтиёрий","Расширенная неопределённость U (k=2), необязательно","Expanded uncertainty U (k=2), optional"],meth:["Usul (ND raqami)","Усул (МҲ рақами)","Метод (номер НД)","Method (standard no.)"],
+ noteL:["Izoh","Изоҳ","Примечание","Note"],prot:["Sinov bayonnomasi (PDF, 10 MB gacha)","Синов баённомаси (PDF, 10 МБ гача)","Протокол испытаний (PDF, до 10 МБ)","Test report (PDF, up to 10 MB)"],protHave:["Yuklangan bayonnoma","Юкланган баённома","Загруженный протокол","Uploaded report"],
+ save:["Qoralama sifatida saqlash","Қоралама сифатида сақлаш","Сохранить черновик","Save draft"],send:["Yakuniy topshirish","Якуний топшириш","Отправить окончательно","Submit final"],
+ sendQ:["Natijalar yakuniy topshiriladi va keyin o‘zgartirib bo‘lmaydi. Davom etasizmi?","Натижалар якуний топширилади ва кейин ўзгартириб бўлмайди. Давом этасизми?","Результаты будут отправлены окончательно, изменить их будет нельзя. Продолжить?","Results will be submitted as final and cannot be changed. Continue?"],
+ sent:["Topshirilgan","Топширилган","Отправлено","Submitted"],draft:["Qoralama","Қоралама","Черновик","Draft"],
+ notRun:["Natija kiritish raund «O‘tkazilmoqda» holatida ochiladi.","Натижа киритиш раунд «Ўтказилмоқда» ҳолатида очилади.","Ввод результатов открывается, когда тур «Проводится».","Result entry opens when the round is in progress."],
+ needV:["Kamida bitta natija kiriting.","Камида битта натижа киритинг.","Введите хотя бы один результат.","Enter at least one result."],badN:["Natija son bo‘lishi kerak","Натижа сон бўлиши керак","Результат должен быть числом","The result must be a number"],
+ noH:["Hisobotlar raund yakunlangach shu yerda paydo bo‘ladi.","Ҳисоботлар раунд якунлангач шу ерда пайдо бўлади.","Отчёты появятся здесь после завершения тура.","Reports appear here once a round is closed."],
+ score:["Baho","Баҳо","Оценка","Score"],dl:["Yuklab olish","Юклаб олиш","Скачать","Download"],
+ saveP:["Saqlash","Сақлаш","Сохранить","Save"],newPass:["Yangi parol","Янги парол","Новый пароль","New password"],chPass:["Parolni almashtirish","Паролни алмаштириш","Сменить пароль","Change password"],
+ saved:["Saqlandi","Сақланди","Сохранено","Saved"],done:["Bajarildi","Бажарилди","Готово","Done"],wait:["Kuting…","Кутинг…","Подождите…","Please wait…"],
+ eLogin:["E-mail yoki parol noto‘g‘ri","E-mail ёки парол нотўғри","Неверный e-mail или пароль","Wrong e-mail or password"],eExists:["Bu e-mail allaqachon ro‘yxatdan o‘tgan","Бу e-mail аллақачон рўйхатдан ўтган","Этот e-mail уже зарегистрирован","This e-mail is already registered"],
+ eFields:["Majburiy maydonlarni to‘ldiring","Мажбурий майдонларни тўлдиринг","Заполните обязательные поля","Fill in the required fields"],eInn:["STIR 9 ta raqamdan iborat bo‘lishi kerak","СТИР 9 та рақамдан иборат бўлиши керак","ИНН должен состоять из 9 цифр","The tax ID must have 9 digits"],
+ eRate:["Juda ko‘p urinish. Bir soatdan keyin qayta urinib ko‘ring.","Жуда кўп уриниш. Бир соатдан кейин қайта уриниб кўринг.","Слишком много попыток. Повторите через час.","Too many attempts. Please try again in an hour."],
+ ePass:["Parol kamida 8 belgidan iborat bo‘lsin","Парол камида 8 белгидан иборат бўлсин","Пароль должен быть не короче 8 символов","The password must be at least 8 characters"],eGen:["Xatolik yuz berdi. Qayta urinib ko‘ring.","Хатолик юз берди. Қайта уриниб кўринг.","Произошла ошибка. Попробуйте ещё раз.","Something went wrong. Please try again."],ePdf:["Faqat PDF, 10 MB gacha","Фақат PDF, 10 МБ гача","Только PDF, до 10 МБ","PDF only, up to 10 MB"],
+ back:["← Saytga qaytish","← Сайтга қайтиш","← Вернуться на сайт","← Back to the site"],
+ /* provider panel */
+ aL:["Laboratoriyalar","Лабораториялар","Лаборатории","Laboratories"],aR:["Raundlar","Раундлар","Туры","Rounds"],aA:["Arizalar","Аризалар","Заявки","Applications"],aV:["Natijalar","Натижалар","Результаты","Results"],
+ adm:["Provayder paneli","Провайдер панели","Панель провайдера","Provider panel"],
+ approve:["Tasdiqlash","Тасдиқлаш","Подтвердить","Approve"],reject:["Rad etish","Рад этиш","Отклонить","Decline"],block:["To‘xtatish","Тўхтатиш","Приостановить","Suspend"],
+ reset:["Parolni tiklash","Паролни тиклаш","Сбросить пароль","Reset password"],del:["O‘chirish","Ўчириш","Удалить","Delete"],delQ:["O‘chirilsinmi? Bu amalni qaytarib bo‘lmaydi.","Ўчирилсинми? Бу амални қайтариб бўлмайди.","Удалить? Это действие необратимо.","Delete? This cannot be undone."],
+ tmp:["Vaqtinchalik parol (laboratoriyaga xavfsiz yo‘l bilan yetkazing):","Вақтинчалик парол (лабораторияга хавфсиз йўл билан етказинг):","Временный пароль (передайте лаборатории безопасным способом):","Temporary password (pass it to the laboratory securely):"],
+ none:["Hozircha yo‘q","Ҳозирча йўқ","Пока нет","None yet"],
+ newR:["Yangi raund","Янги раунд","Новый тур","New round"],edit:["Tahrirlash","Таҳрирлаш","Изменить","Edit"],
+ rCode:["Raund kodi (masalan PT-001-27)","Раунд коди (масалан PT-001-27)","Код тура (например PT-001-27)","Round code (e.g. PT-001-27)"],rSch:["Sxema (masalan q-1)","Схема (масалан q-1)","Схема (например q-1)","Scheme (e.g. q-1)"],rTitle:["Nomi (obyekt)","Номи (объект)","Название (объект)","Title (test item)"],
+ rPar:["Ko‘rsatkichlar — har qatorga bittadan: nomi | birligi","Кўрсаткичлар — ҳар қаторга биттадан: номи | бирлиги","Показатели — по одному в строке: название | единица","Parameters — one per line: name | unit"],
+ rNote:["Izoh (ishtirokchilarga ko‘rinadi)","Изоҳ (иштирокчиларга кўринади)","Примечание (видно участникам)","Note (visible to participants)"],rStat:["Holati","Ҳолати","Статус","Status"],
+ pick:["Raundni tanlang","Раундни танланг","Выберите тур","Choose a round"],auto:["Kod berish","Код бериш","Присвоить код","Assign code"],
+ unlock:["Qayta ochish","Қайта очиш","Открыть заново","Reopen"],csv:["CSV yuklab olish","CSV юклаб олиш","Скачать CSV","Download CSV"],saveS:["Baholarni saqlash","Баҳоларни сақлаш","Сохранить оценки","Save scores"],
+ upR:["Hisobot yuklash (PDF)","Ҳисобот юклаш (PDF)","Загрузить отчёт (PDF)","Upload a report (PDF)"],upT:["Hisobot nomi","Ҳисобот номи","Название отчёта","Report title"],upFor:["Kim uchun","Ким учун","Для кого","For"],upAll:["Barcha ishtirokchilar","Барча иштирокчилар","Все участники","All participants"],up:["Yuklash","Юклаш","Загрузить","Upload"],
+ date:["Sana","Сана","Дата","Date"],st:["Holat","Ҳолат","Статус","Status"],act:["Amallar","Амаллар","Действия","Actions"],prt:["Bayonnoma","Баённома","Протокол","Test report"]
+};
+const LI={uz:0,oz:1,ru:2,en:3};
+let lang="uz";try{lang=localStorage.getItem("lmc-lang")||"uz"}catch(e){}if(!(lang in LI))lang="uz";
+const t=(k,sub)=>{const v=sub?K[k][sub]:K[k];return v?v[LI[lang]]:(sub||k)};
+const $=id=>document.getElementById(id),app=$("app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fd=d=>{if(!d)return"—";const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d);return m?m[3]+"."+m[2]+"."+m[1]:esc(d)};
+const num=s=>{s=String(s==null?"":s).trim().replace(/\s/g,"").replace(",",".");if(s===""||!/^-?\d+(\.\d+)?$/.test(s))return null;return parseFloat(s)};
+let tt;function toast(m,err){$("toast").innerHTML=`<div class="${err?"e":""}">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>$("toast").innerHTML="",err?6000:3200)}
+const one=x=>Array.isArray(x)?x[0]:x;
+const SB=supabase.createClient(SBU,SBK);
+let user=null,prof=null,isAdm=false,tab=null,S={};
+
+async function fn(body,auth){
+  const h={"Content-Type":"application/json",apikey:SBK};
+  if(auth){const{data:{session}}=await SB.auth.getSession();h.Authorization="Bearer "+(session?session.access_token:"")}else h.Authorization="Bearer "+SBK;
+  const r=await fetch(SBU+"/functions/v1/lmc",{method:"POST",headers:h,body:JSON.stringify(body)});
+  let j={};try{j=await r.json()}catch(e){}
+  return{ok:r.ok,...j};
+}
+function busy(btn,on){if(!btn)return;if(on){btn.dataset.l=btn.textContent;btn.textContent=t("wait");btn.disabled=true}else{btn.textContent=btn.dataset.l||btn.textContent;btn.disabled=false}}
+
+async function boot(){
+  const vq=new URLSearchParams(location.search).get("v");if(vq&&!S.vdone){S.v=vq.trim().toUpperCase().slice(0,40)}
+  const{data:{session}}=await SB.auth.getSession();
+  user=session?session.user:null;prof=null;isAdm=false;
+  if(user){
+    const[a,p]=await Promise.all([SB.from("admins").select("user_id").eq("user_id",user.id).maybeSingle(),SB.from("profiles").select("*").eq("id",user.id).maybeSingle()]);
+    isAdm=!!a.data;prof=p.data;
+  }
+  if(!tab||(isAdm?!/^a/.test(tab):/^a/.test(tab)))tab=isAdm?"aL":"tR";
+  draw();
+}
+function draw(){
+  document.documentElement.lang=lang==="oz"?"uz-Cyrl":lang;document.title=t("title")+" — LMC PT";
+  $("lng").value=lang;$("bns").textContent=t("bnS");$("out").hidden=!user;$("out").textContent=t("out");
+  $("who").textContent=user?(prof?prof.org:user.email):"";
+  if(S.v)return vVerify();
+  if(!user)return vAuth();
+  if(isAdm)return vAdmin();
+  if(!prof)return app.innerHTML=`<div class="card auth"><p>${esc(t("eGen"))}</p></div>`;
+  vLab();
+}
+
+/* ---------- sign in / register ---------- */
+function vAuth(){
+  const reg=S.reg;
+  app.innerHTML=`<div class="auth"><h1>${esc(t("title"))}</h1>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${!reg}" data-auth="0">${esc(t("in"))}</button><button role="tab" aria-selected="${!!reg}" data-auth="1">${esc(t("reg"))}</button></div>
+  <form class="card stack" id="fa" novalidate>
+   ${reg?`<label>${esc(t("org"))} *<input name="org" required maxlength="200" autocomplete="organization"></label>
+   <div class="grid"><label>${esc(t("inn"))}<input name="inn" inputmode="numeric" maxlength="9" pattern="[0-9]{9}"></label><label>${esc(t("lab"))}<input name="lab" maxlength="200"></label></div>
+   <div class="grid"><label>${esc(t("person"))} *<input name="person" required maxlength="120" autocomplete="name"></label><label>${esc(t("phone"))} *<input name="phone" required maxlength="30" inputmode="tel" value="+998 " autocomplete="tel"></label></div>
+   <label>${esc(t("region"))}<input name="region" maxlength="80"></label>
+   <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">`:""}
+   <label>${esc(t("email"))} *<input name="email" type="email" required autocomplete="email"></label>
+   <label>${esc(reg?t("pass8"):t("pass"))} *<input name="password" type="password" required minlength="8" autocomplete="${reg?"new-password":"current-password"}"></label>
+   ${reg?`<label class="row" style="grid-template-columns:auto 1fr;display:grid;align-items:start"><input type="checkbox" name="ok" required><span style="font-weight:400;color:var(--ink)">${esc(t("agree"))}</span></label>`:""}
+   <button class="btn" id="fa-b">${esc(reg?t("reg"):t("in"))}</button>
+   ${reg?"":`<p class="sm mu">${esc(t("forgot"))}</p>`}
+  </form><p class="sm" style="margin-top:14px"><a href="/">${esc(t("back"))}</a></p></div>`;
+  $("fa").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),b=$("fa-b"),v=k=>String(f.get(k)||"").trim();
+    const email=v("email").toLowerCase(),password=String(f.get("password")||"");
+    if(!email||!password)return toast(t("eFields"),1);
+    if(reg){
+      if(v("org").length<2||v("person").length<2||v("phone").replace(/\D/g,"").length<7||!f.get("ok"))return toast(t("eFields"),1);
+      if(v("inn")&&!/^[0-9]{9}$/.test(v("inn")))return toast(t("eInn"),1);
+      if(password.length<8)return toast(t("ePass"),1);
+      busy(b,1);
+      const r=await fn({action:"register",email,password,org:v("org"),inn:v("inn"),lab:v("lab"),person:v("person"),phone:v("phone"),region:v("region"),site:v("site")});
+      if(!r.ok){busy(b,0);return toast(t(r.error==="rate"?"eRate":r.error==="exists"?"eExists":r.error==="inn"?"eInn":r.error==="password"?"ePass":r.error==="fields"||r.error==="email"?"eFields":"eGen"),1)}
+    }else busy(b,1);
+    const{error}=await SB.auth.signInWithPassword({email,password});
+    if(error){busy(b,0);return toast(t("eLogin"),1)}
+    S={};tab=null;boot();
+  };
+}
+
+/* ---------- laboratory ---------- */
+function tabsHtml(list){return`<div class="tabs" role="tablist">${list.map(k=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${esc(t(k))}</button>`).join("")}</div>`}
+function stTag(kind,v){const c={open:"ok",running:"warn",evaluating:"mu",closed:"mu",draft:"mu",new:"warn",approved:"ok",rejected:"bad",pending:"warn",blocked:"bad"}[v]||"mu";return`<span class="tag ${c}">${esc(t(kind,v))}</span>`}
+function parList(r){const p=Array.isArray(r.params)?r.params:[];return p.length?p.map(x=>esc(x.n)+(x.u?" <span class='mu'>("+esc(x.u)+")</span>":"")).join(" · "):"—"}
+function datesHtml(r){return`<dl class="dl"><dt>${esc(t("dA"))}</dt><dd>${fd(r.apply_until)}</dd><dt>${esc(t("dS"))}</dt><dd>${fd(r.ship_date)}</dd><dt>${esc(t("dR"))}</dt><dd>${fd(r.results_until)}</dd><dt>${esc(t("dH"))}</dt><dd>${fd(r.report_date)}</dd></dl>`}
+async function vLab(){
+  let head=`<h1>${esc(t("title"))}</h1><p class="mu">${esc(prof.org)}${prof.lab?" · "+esc(prof.lab):""}</p>`;
+  if(prof.status==="pending")head+=`<div class="card" style="margin-top:18px"><h2>${esc(t("pendT"))}</h2><p style="margin-top:8px">${esc(t("pend"))}</p></div>`;
+  if(prof.status==="blocked")head+=`<div class="note" style="margin-top:18px">${esc(t("blocked"))}</div>`;
+  app.innerHTML=head+tabsHtml(["tR","tD","tV","tH","tP"])+`<div id="v"><p class="mu">${esc(t("wait"))}</p></div>`;
+  const v=$("v"),my=tab;
+  if(tab==="tP")return vProfile(v);
+  const[rr,aa]=await Promise.all([SB.from("rounds").select("*").order("apply_until",{ascending:false,nullsFirst:false}),SB.from("applications").select("*").eq("lab_id",user.id)]);
+  if(my!==tab)return;
+  const rounds=(rr.data||[]).filter(r=>r.status!=="draft"),apps=aa.data||[],ap=id=>apps.find(a=>a.round_id===id);
+  if(tab==="tD")return vDocs(v,rounds,apps,my);
+  if(tab==="tR"){
+    v.innerHTML=rounds.length?rounds.map(r=>{const a=ap(r.id);return`<div class="card"><div class="row sp"><h2>${esc(r.code)} — ${esc(r.title)}</h2>${stTag("rs",r.status)}</div>
+      <p class="sm" style="margin:10px 0"><b>${esc(t("prm"))}:</b> ${parList(r)}</p>${datesHtml(r)}${r.note?`<p class="sm mu" style="margin-top:10px;white-space:pre-line">${esc(r.note)}</p>`:""}
+      <div class="row" style="margin-top:14px">${a?stTag("as",a.status)+(a.status==="approved"?`<span class="tag ${a.paid?"ok":"warn"}">${esc(t(a.paid?"paid":"unpaid"))}</span>`:"")+(a.status==="new"?`<button class="btn d s" data-cancel="${a.id}">${esc(t("cancel"))}</button>`:""):
+        (r.status==="open"&&prof.status==="approved"?`<input placeholder="${esc(t("cmt"))}" maxlength="1000" id="c-${r.id}" style="flex:1;min-width:180px"><button class="btn" data-apply="${r.id}">${esc(t("apply"))}</button>`:"")}</div></div>`}).join(""):`<div class="note">${esc(t("noR"))}</div>`;
+    return;
+  }
+  const mine=apps.filter(a=>a.status==="approved").map(a=>({a,r:rounds.find(r=>r.id===a.round_id)})).filter(x=>x.r);
+  if(tab==="tV"){
+    if(!mine.length)return v.innerHTML=`<div class="note">${esc(t("noV"))}</div>`;
+    const rs=await SB.from("results").select("*").in("application_id",mine.map(x=>x.a.id));if(my!==tab)return;
+    v.innerHTML=mine.map(({a,r})=>{const res=(rs.data||[]).find(x=>x.application_id===a.id)||{vals:[]},ro=res.locked||r.status!=="running",dis=ro?"disabled":"",P=Array.isArray(r.params)?r.params:[];
+      return`<form class="card stack" data-res="${a.id}" novalidate><div class="row sp"><h2>${esc(r.code)} — ${esc(r.title)}</h2><span class="row">${stTag("rs",r.status)}<span class="tag ${res.locked?"ok":"mu"}">${esc(t(res.locked?"sent":"draft"))}</span></span></div>
+      ${a.lab_code?`<p class="sm"><b>${esc(t("code"))}:</b> ${esc(a.lab_code)} <span class="mu">— ${esc(t("codeN"))}</span></p>`:""}
+      ${r.status!=="running"&&!res.locked?`<div class="note">${esc(t("notRun"))}</div>`:""}
+      <div class="grid"><label>${esc(t("recv"))}<input type="date" name="recv" value="${esc(res.received_date||"")}" ${dis}></label>
+      <label>${esc(t("sok"))}<select name="sok" ${dis}><option value=""></option><option value="1" ${res.sample_ok===true?"selected":""}>${esc(t("sok1"))}</option><option value="0" ${res.sample_ok===false?"selected":""}>${esc(t("sok0"))}</option></select></label></div>
+      <div class="tw"><table><thead><tr><th>${esc(t("prm"))}</th><th>${esc(t("val"))}</th><th>U (k=2)</th><th>${esc(t("meth"))}</th></tr></thead><tbody>
+      ${P.map((p,i)=>{const x=(res.vals||[])[i]||{};return`<tr><td>${esc(p.n)}${p.u?"<br><span class='mu sm'>"+esc(p.u)+"</span>":""}</td><td><input name="v${i}" inputmode="decimal" value="${esc(x.raw||"")}" aria-label="${esc(t("val"))}: ${esc(p.n)}" ${dis}></td><td><input name="u${i}" inputmode="decimal" value="${esc(x.uraw||"")}" aria-label="U: ${esc(p.n)}" ${dis}></td><td><input name="m${i}" maxlength="120" value="${esc(x.m||"")}" aria-label="${esc(t("meth"))}: ${esc(p.n)}" ${dis}></td></tr>`}).join("")}
+      </tbody></table></div><p class="sm mu">${esc(t("unc"))}</p>
+      <label>${esc(t("noteL"))}<textarea name="note" maxlength="2000" ${dis}>${esc(res.note||"")}</textarea></label>
+      <label>${esc(t("prot"))}${ro?"":`<input type="file" name="pdf" accept="application/pdf,.pdf">`}</label>
+      ${res.protocol_path?`<p class="sm">${esc(t("protHave"))}: <button type="button" class="btn g s" data-dlp="${esc(res.protocol_path)}">${esc(t("dl"))}</button></p>`:""}
+      ${ro?"":`<div class="row"><button class="btn g" name="go" value="0">${esc(t("save"))}</button><button class="btn" name="go" value="1">${esc(t("send"))}</button></div>`}
+      <input type="hidden" name="pp" value="${esc(res.protocol_path||"")}"><input type="hidden" name="n" value="${P.length}"></form>`}).join("");
+    return;
+  }
+  if(tab==="tH"){
+    if(!mine.length)return v.innerHTML=`<div class="note">${esc(t("noH"))}</div>`;
+    const[rp,scq]=await Promise.all([SB.from("reports").select("*").in("round_id",mine.map(x=>x.r.id)).order("created_at",{ascending:false}),SB.from("app_scores").select("*").in("application_id",mine.map(x=>x.a.id))]);if(my!==tab)return;const SCM={};(scq.data||[]).forEach(x=>SCM[x.application_id]=x.vals);
+    v.innerHTML=mine.map(({a,r})=>{const list=(rp.data||[]).filter(x=>x.round_id===r.id),sc=r.status==="closed"&&Array.isArray(SCM[a.id])?SCM[a.id]:null,P=Array.isArray(r.params)?r.params:[];
+      return`<div class="card stack"><div class="row sp"><h2>${esc(r.code)} — ${esc(r.title)}</h2>${stTag("rs",r.status)}</div>
+      ${a.lab_code?`<p class="sm"><b>${esc(t("code"))}:</b> ${esc(a.lab_code)} <span class="mu">— ${esc(t("codeN"))}</span></p>`:""}
+      ${sc?`<div class="tw"><table><thead><tr><th>${esc(t("prm"))}</th><th>${esc(t("score"))}</th></tr></thead><tbody>${P.map((p,i)=>`<tr><td>${esc(p.n)}</td><td>${esc(sc[i]==null||sc[i]===""?"—":sc[i])}</td></tr>`).join("")}</tbody></table></div>`:""}
+      ${list.length?list.map(x=>`<div class="row sp"><span>${esc(x.title)} <span class="mu sm">· ${fd(x.created_at)}</span></span><button class="btn s" data-dlr="${esc(x.path)}">${esc(t("dl"))}</button></div>`).join(""):`<p class="mu sm">${esc(t("noH"))}</p>`}</div>`}).join("");
+  }
+}
+function vProfile(v){
+  v.innerHTML=`<form class="card stack" id="fp" novalidate><div class="row sp"><h2>${esc(t("tP"))}</h2>${stTag("ps",prof.status)}</div>
+   <label>${esc(t("org"))}<input name="org" required maxlength="200" value="${esc(prof.org)}"></label>
+   <div class="grid"><label>${esc(t("inn"))}<input name="inn" maxlength="9" inputmode="numeric" value="${esc(prof.inn||"")}"></label><label>${esc(t("lab"))}<input name="lab" maxlength="200" value="${esc(prof.lab||"")}"></label></div>
+   <div class="grid"><label>${esc(t("person"))}<input name="person" required maxlength="120" value="${esc(prof.person)}"></label><label>${esc(t("phone"))}<input name="phone" required maxlength="30" value="${esc(prof.phone)}"></label></div>
+   <div class="grid"><label>${esc(t("region"))}<input name="region" maxlength="80" value="${esc(prof.region||"")}"></label><label>${esc(t("email"))}<input value="${esc(prof.email)}" disabled></label></div>
+   <div><button class="btn">${esc(t("saveP"))}</button></div></form>
+   <form class="card stack" id="fw" novalidate><h2>${esc(t("chPass"))}</h2><label>${esc(t("newPass"))}<input name="p" type="password" minlength="8" required autocomplete="new-password"></label><div><button class="btn g">${esc(t("chPass"))}</button></div></form>`;
+  $("fp").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),g=k=>String(f.get(k)||"").trim();
+    if(g("org").length<2||g("person").length<2||g("phone").length<5)return toast(t("eFields"),1);if(g("inn")&&!/^[0-9]{9}$/.test(g("inn")))return toast(t("eInn"),1);
+    const{data,error}=await SB.from("profiles").update({org:g("org"),inn:g("inn")||null,lab:g("lab")||null,person:g("person"),phone:g("phone"),region:g("region")||null}).eq("id",user.id).select().maybeSingle();
+    if(error)return toast(t("eGen"),1);prof=data||prof;toast(t("saved"));draw()};
+  pwForm();
+}
+function pwForm(){$("fw").onsubmit=async e=>{e.preventDefault();const p=String(new FormData(e.target).get("p")||"");if(p.length<8)return toast(t("ePass"),1);const{error}=await SB.auth.updateUser({password:p});if(error)return toast(t("eGen"),1);e.target.reset();toast(t("saved"))}}
+async function saveRes(form,final){
+  const f=new FormData(form),id=form.dataset.res,n=+f.get("n"),vals=[];let any=false;
+  for(let i=0;i<n;i++){const raw=String(f.get("v"+i)||"").trim(),uraw=String(f.get("u"+i)||"").trim(),v=num(raw),u=num(uraw);
+    if((raw&&v===null)||(uraw&&u===null)){toast(t("badN"),1);form.querySelector(`[name=${raw&&v===null?"v":"u"}${i}]`).focus();return}
+    if(v!==null)any=true;vals.push({raw,v,uraw,u,m:String(f.get("m"+i)||"").trim().slice(0,120)})}
+  if(final&&!any)return toast(t("needV"),1);
+  if(final&&!confirm(t("sendQ")))return;
+  let path=f.get("pp")?user.id+"/"+id+".pdf":null;const file=f.get("pdf");
+  if(file&&file.size){if(!/\.pdf$/i.test(file.name)||file.size>10485760)return toast(t("ePdf"),1);
+    path=user.id+"/"+id+".pdf";const up=await SB.storage.from("protocols").upload(path,file,{upsert:true,contentType:"application/pdf"});if(up.error)return toast(t("ePdf"),1)}
+  const row={application_id:id,received_date:f.get("recv")||null,sample_ok:f.get("sok")===""?null:f.get("sok")==="1",vals,note:String(f.get("note")||"").trim().slice(0,2000)||null,protocol_path:path,locked:!!final};
+  const{error}=await SB.from("results").upsert(row,{onConflict:"application_id"});
+  if(error)return toast(t("eGen"),1);toast(t(final?"sent":"saved"));vLab();
+}
+async function dl(bucket,path){const{data,error}=await SB.storage.from(bucket).createSignedUrl(path,120);if(error||!data)return toast(t("eGen"),1);const a=document.createElement("a");a.href=data.signedUrl;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+
+/* ---------- provider panel ---------- */
+async function vAdmin(){
+  app.innerHTML=`<h1>${esc(t("adm"))}</h1>`+tabsHtml(["aL","aR","aA","aD","aV"])+`<div id="v"><p class="mu">${esc(t("wait"))}</p></div>`;
+  const v=$("v"),my=tab;
+  if(tab==="aD")return vAdmDocs(v,my);
+  if(tab==="aL"){
+    const{data}=await SB.from("profiles").select("*").order("created_at",{ascending:false});if(my!==tab)return;const L=(data||[]).filter(p=>p.id!==user.id);
+    v.innerHTML=(S.tmp?`<div class="note" style="margin-bottom:14px"><b>${esc(S.tmp.org)}</b><br>${esc(t("tmp"))} <code style="font-size:17px;user-select:all">${esc(S.tmp.pw)}</code></div>`:"")+
+    (L.length?`<div class="tw"><table><thead><tr><th>${esc(t("org"))}</th><th>${esc(t("person"))}</th><th>${esc(t("phone"))} / E-mail</th><th>${esc(t("date"))}</th><th>${esc(t("st"))}</th><th>${esc(t("act"))}</th></tr></thead><tbody>${L.map(p=>`<tr><td><b>${esc(p.org)}</b>${p.lab?"<br>"+esc(p.lab):""}${p.inn?"<br><span class='mu sm'>"+esc(p.inn)+"</span>":""}${p.region?"<br><span class='mu sm'>"+esc(p.region)+"</span>":""}</td><td>${esc(p.person)}</td><td>${esc(p.phone)}<br>${esc(p.email)}</td><td>${fd(p.created_at)}</td><td>${stTag("ps",p.status)}</td>
+      <td><div class="row">${p.status!=="approved"?`<button class="btn s" data-ps="approved" data-id="${p.id}">${esc(t("approve"))}</button>`:""}${p.status!=="blocked"?`<button class="btn g s" data-ps="blocked" data-id="${p.id}">${esc(t("block"))}</button>`:""}<button class="btn g s" data-rp="${p.id}" data-org="${esc(p.org)}">${esc(t("reset"))}</button><button class="btn d s" data-dlab="${p.id}">${esc(t("del"))}</button></div></td></tr>`).join("")}</tbody></table></div>`:`<div class="note">${esc(t("none"))}</div>`);
+    return;
+  }
+  const{data:R0}=await SB.from("rounds").select("*").order("created_at",{ascending:false});if(my!==tab)return;const R=R0||[];
+  if(tab==="aR"){
+    const e=S.er?R.find(r=>r.id===S.er)||{}:null;
+    v.innerHTML=(e?`<form class="card stack" id="fr" novalidate><h2>${esc(e.id?t("edit")+": "+e.code:t("newR"))}</h2>
+      <div class="grid"><label>${esc(t("rCode"))} *<input name="code" required maxlength="40" value="${esc(e.code||"")}"></label><label>${esc(t("rSch"))}<input name="scheme" maxlength="40" value="${esc(e.scheme||"")}"></label></div>
+      <label>${esc(t("rTitle"))} *<input name="title" required maxlength="300" value="${esc(e.title||"")}"></label>
+      <label>${esc(t("rPar"))}<textarea name="params" rows="5">${esc((e.params||[]).map(p=>p.n+(p.u?" | "+p.u:"")).join("\n"))}</textarea></label>
+      <div class="grid"><label>${esc(t("dA"))}<input type="date" name="apply_until" value="${esc(e.apply_until||"")}"></label><label>${esc(t("dS"))}<input type="date" name="ship_date" value="${esc(e.ship_date||"")}"></label><label>${esc(t("dR"))}<input type="date" name="results_until" value="${esc(e.results_until||"")}"></label><label>${esc(t("dH"))}<input type="date" name="report_date" value="${esc(e.report_date||"")}"></label></div>
+      <label>${esc(t("rNote"))}<textarea name="note" maxlength="2000">${esc(e.note||"")}</textarea></label>
+      <label>${esc(t("rStat"))}<select name="status">${["draft","open","running","evaluating","closed"].map(s=>`<option value="${s}" ${(e.status||"draft")===s?"selected":""}>${esc(t("rs",s))}</option>`).join("")}</select></label>
+      <div class="row"><button class="btn">${esc(t("saveP"))}</button><button type="button" class="btn g" data-er="">${esc("×")}</button></div></form>`:`<p style="margin-bottom:14px"><button class="btn" data-er="new">+ ${esc(t("newR"))}</button></p>`)+
+    (R.length?`<div class="tw"><table><thead><tr><th>${esc(t("rCode").split(" (")[0])}</th><th>${esc(t("rTitle"))}</th><th>${esc(t("dA"))}</th><th>${esc(t("dR"))}</th><th>${esc(t("st"))}</th><th>${esc(t("act"))}</th></tr></thead><tbody>${R.map(r=>`<tr><td><b>${esc(r.code)}</b>${r.scheme?"<br><span class='mu sm'>"+esc(r.scheme)+"</span>":""}</td><td>${esc(r.title)}<br><span class="mu sm">${parList(r)}</span></td><td>${fd(r.apply_until)}</td><td>${fd(r.results_until)}</td><td>${stTag("rs",r.status)}</td><td><div class="row"><button class="btn g s" data-er="${r.id}">${esc(t("edit"))}</button><button class="btn d s" data-dr="${r.id}">${esc(t("del"))}</button></div></td></tr>`).join("")}</tbody></table></div>`:`<div class="note">${esc(t("none"))}</div>`);
+    if(e)$("fr").onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),g=k=>String(f.get(k)||"").trim();
+      if(g("code").length<2||g("title").length<2)return toast(t("eFields"),1);
+      const params=g("params").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf("|");return i<0?{n:l.slice(0,120),u:""}:{n:l.slice(0,i).trim().slice(0,120),u:l.slice(i+1).trim().slice(0,40)}});
+      const row={code:g("code"),scheme:g("scheme")||null,title:g("title"),params,apply_until:g("apply_until")||null,ship_date:g("ship_date")||null,results_until:g("results_until")||null,report_date:g("report_date")||null,note:g("note")||null,status:g("status")};
+      const q=e.id?SB.from("rounds").update(row).eq("id",e.id):SB.from("rounds").insert(row);const{error}=await q;
+      if(error)return toast(/duplicate|unique/i.test(error.message)?t("rCode").split(" (")[0]+" ✕":t("eGen"),1);S.er=null;toast(t("saved"));vAdmin()};
+    return;
+  }
+  if(!S.rd||!R.find(r=>r.id===S.rd))S.rd=R[0]?R[0].id:null;
+  const sel=`<label style="max-width:520px;margin-bottom:16px">${esc(t("pick"))}<select id="rd">${R.map(r=>`<option value="${r.id}" ${r.id===S.rd?"selected":""}>${esc(r.code)} — ${esc(r.title)} (${esc(t("rs",r.status))})</option>`).join("")}</select></label>`;
+  if(!S.rd)return v.innerHTML=`<div class="note">${esc(t("none"))}</div>`;
+  const round=R.find(r=>r.id===S.rd),P=Array.isArray(round.params)?round.params:[];
+  const{data:A0}=await SB.from("applications").select("*, profiles(org,lab,person,phone,email), results(*), app_scores(vals)").eq("round_id",S.rd).order("created_at");if(my!==tab)return;const A=A0||[];S.A=A;S.round=round;
+  if(tab==="aA"){
+    v.innerHTML=sel+(A.length?`<div class="tw"><table><thead><tr><th>${esc(t("org"))}</th><th>${esc(t("date"))}</th><th>${esc(t("st"))}</th><th>${esc(t("code"))}</th><th>${esc(t("paid"))}</th><th>${esc(t("act"))}</th></tr></thead><tbody>${A.map(a=>`<tr><td><b>${esc(a.profiles.org)}</b>${a.profiles.lab?"<br>"+esc(a.profiles.lab):""}<br><span class="mu sm">${esc(a.profiles.person)} · ${esc(a.profiles.phone)}</span>${a.comment?`<br><span class="sm">«${esc(a.comment)}»</span>`:""}</td><td>${fd(a.created_at)}</td><td>${stTag("as",a.status)}</td>
+      <td><div class="row"><input value="${esc(a.lab_code||"")}" maxlength="20" style="width:92px" data-code="${a.id}" aria-label="${esc(t("code"))}"><button class="btn g s" data-auto="${a.id}">${esc(t("auto"))}</button></div></td>
+      <td><input type="checkbox" ${a.paid?"checked":""} data-paid="${a.id}" aria-label="${esc(t("paid"))}"></td>
+      <td><div class="row">${a.status!=="approved"?`<button class="btn s" data-as="approved" data-id="${a.id}">${esc(t("approve"))}</button>`:""}${a.status!=="rejected"?`<button class="btn g s" data-as="rejected" data-id="${a.id}">${esc(t("reject"))}</button>`:""}<button class="btn d s" data-da="${a.id}">${esc(t("del"))}</button></div></td></tr>`).join("")}</tbody></table></div>`:`<div class="note">${esc(t("none"))}</div>`);
+    return;
+  }
+  const ok=A.filter(a=>a.status==="approved"),{data:RP}=await SB.from("reports").select("*").eq("round_id",S.rd).order("created_at",{ascending:false});if(my!==tab)return;
+  v.innerHTML=sel+(ok.length?`<div class="row" style="margin-bottom:12px"><button class="btn g" id="csv">${esc(t("csv"))}</button><button class="btn" id="ss">${esc(t("saveS"))}</button></div><div class="tw"><table><thead><tr><th>${esc(t("code"))}</th><th>${esc(t("org"))}</th><th>${esc(t("recv"))}</th>${P.map(p=>`<th>${esc(p.n)}${p.u?" ("+esc(p.u)+")":""}</th><th>${esc(t("score"))}</th>`).join("")}<th>${esc(t("st"))}</th><th>${esc(t("prt"))}</th></tr></thead><tbody>${ok.map(a=>{const r=one(a.results)||{vals:[]},sc=(one(a.app_scores)||{}).vals||[];return`<tr><td><b>${esc(a.lab_code||"—")}</b></td><td>${esc(a.profiles.org)}</td><td>${fd(r.received_date)}${r.sample_ok===false?`<br><span class="tag bad">${esc(t("sok0"))}</span>`:""}${r.note?`<br><span class="sm mu">${esc(r.note)}</span>`:""}</td>
+      ${P.map((p,i)=>{const x=(r.vals||[])[i]||{};return`<td>${esc(x.raw||"—")}${x.uraw?" ± "+esc(x.uraw):""}${x.m?"<br><span class='mu sm'>"+esc(x.m)+"</span>":""}</td><td><input value="${esc(sc[i]==null?"":sc[i])}" maxlength="12" style="width:76px" data-sc="${a.id}" data-i="${i}" aria-label="${esc(t("score"))}"></td>`}).join("")}
+      <td><span class="tag ${r.locked?"ok":"mu"}">${esc(t(r.locked?"sent":"draft"))}</span>${r.locked?`<br><button class="btn g s" style="margin-top:6px" data-unlock="${a.id}">${esc(t("unlock"))}</button>`:""}</td><td>${r.protocol_path?`<button class="btn g s" data-dlp="${esc(r.protocol_path)}">${esc(t("dl"))}</button>`:"—"}</td></tr>`}).join("")}</tbody></table></div>`:`<div class="note">${esc(t("none"))}</div>`)+
+   `<form class="card stack" id="fu" style="margin-top:18px" novalidate><h2>${esc(t("upR"))}</h2><div class="grid"><label>${esc(t("upT"))}<input name="title" required maxlength="200"></label><label>${esc(t("upFor"))}<select name="lab"><option value="">${esc(t("upAll"))}</option>${ok.map(a=>`<option value="${a.lab_id}">${esc((a.lab_code?a.lab_code+" — ":"")+a.profiles.org)}</option>`).join("")}</select></label><label>PDF<input type="file" name="pdf" accept="application/pdf,.pdf" required></label></div><div><button class="btn">${esc(t("up"))}</button></div>
+    ${(RP||[]).map(x=>`<div class="row sp"><span>${esc(x.title)} <span class="mu sm">· ${fd(x.created_at)} · ${esc(x.lab_id?((ok.find(a=>a.lab_id===x.lab_id)||{profiles:{org:"?"}}).profiles.org):t("upAll"))}</span></span><span class="row"><button type="button" class="btn g s" data-dlr="${esc(x.path)}">${esc(t("dl"))}</button><button type="button" class="btn d s" data-drep="${x.id}" data-path="${esc(x.path)}">${esc(t("del"))}</button></span></div>`).join("")}</form>`;
+  $("fu").onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),file=f.get("pdf"),title=String(f.get("title")||"").trim();if(!title||!file||!file.size)return toast(t("eFields"),1);if(!/\.pdf$/i.test(file.name)||file.size>26214400)return toast(t("ePdf"),1);
+    const lab=f.get("lab")||null,path=S.rd+"/"+(lab||"all")+"/"+Date.now()+".pdf",b=ev.target.querySelector("button.btn");busy(b,1);
+    const up=await SB.storage.from("reports").upload(path,file,{contentType:"application/pdf"});if(up.error){busy(b,0);return toast(t("eGen"),1)}
+    const{error}=await SB.from("reports").insert({round_id:S.rd,lab_id:lab,title,path});if(error){busy(b,0);return toast(t("eGen"),1)}toast(t("saved"));vAdmin()};
+  if($("csv"))$("csv").onclick=()=>{const q=s=>{s=String(s==null?"":s);if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+([.,]\d+)?$/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},rows=[["code","organisation","received","sample_ok",...P.flatMap(p=>[p.n+(p.u?" ("+p.u+")":""),"U","method","score"]),"submitted","note"]];
+    ok.forEach(a=>{const r=one(a.results)||{vals:[]},sc=(one(a.app_scores)||{}).vals||[];rows.push([a.lab_code||"",a.profiles.org,r.received_date||"",r.sample_ok==null?"":r.sample_ok?"1":"0",...P.flatMap((p,i)=>{const x=(r.vals||[])[i]||{};return[x.raw||"",x.uraw||"",x.m||"",sc[i]==null?"":sc[i]]}),r.locked?"1":"0",r.note||""])});
+    const blob=new Blob(["﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=round.code+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+  if($("ss"))$("ss").onclick=async()=>{const m={};document.querySelectorAll("[data-sc]").forEach(i=>{(m[i.dataset.sc]=m[i.dataset.sc]||[])[+i.dataset.i]=i.value.trim()});
+    const rs=await Promise.all(Object.keys(m).map(id=>SB.from("app_scores").upsert({application_id:id,vals:Array.from({length:P.length},(_,i)=>(m[id][i]||"").slice(0,12))},{onConflict:"application_id"})));const bad=rs.some(r=>r.error);toast(bad?t("eGen"):t("saved"),bad);if(!bad)vAdmin()};
+}
+
+/* ---------- events ---------- */
+app.addEventListener("click",async e=>{
+  const b=e.target.closest("button,[data-tab]");if(!b)return;const d=b.dataset;
+  if(d.auth!=null){S.reg=d.auth==="1";return vAuth()}
+  if(d.tab){tab=d.tab;S.er=null;S.tmp=null;S.doc=null;return draw()}
+  if(d.dopen){S.doc={app:d.dopen,kind:d.kind,id:d.did||null};return draw()}
+  if(d.dback!=null){S.doc=null;return draw()}
+  if(d.dprint!=null)return window.print();
+  if(d.apply){const c=$("c-"+d.apply);busy(b,1);const{error}=await SB.from("applications").insert({round_id:d.apply,lab_id:user.id,comment:c&&c.value.trim()?c.value.trim().slice(0,1000):null});if(error){busy(b,0);return toast(t("eGen"),1)}toast(t("done"));return vLab()}
+  if(d.cancel){if(!confirm(t("delQ")))return;const{error}=await SB.from("applications").delete().eq("id",d.cancel);if(error)return toast(t("eGen"),1);return vLab()}
+  if(d.dlp)return dl("protocols",d.dlp);
+  if(d.dlr)return dl("reports",d.dlr);
+  if(b.name==="go"&&b.form&&b.form.dataset.res){e.preventDefault();return saveRes(b.form,b.value==="1")}
+  if(!isAdm)return;
+  if(d.ps){const{error}=await SB.from("profiles").update({status:d.ps}).eq("id",d.id);if(error)return toast(t("eGen"),1);return vAdmin()}
+  if(d.rp){if(!confirm(t("reset")+"?"))return;busy(b,1);const r=await fn({action:"reset_password",user_id:d.rp},1);if(!r.ok){busy(b,0);return toast(t("eGen"),1)}S.tmp={org:d.org,pw:r.password};return vAdmin()}
+  if(d.dlab){if(!confirm(t("delQ")))return;const r=await fn({action:"delete_lab",user_id:d.dlab},1);if(!r.ok)return toast(t("eGen"),1);return vAdmin()}
+  if(d.er!=null){S.er=d.er||null;return vAdmin()}
+  if(d.dr){if(!confirm(t("delQ")))return;const{error}=await SB.from("rounds").delete().eq("id",d.dr);if(error)return toast(t("eGen"),1);return vAdmin()}
+  if(d.as){const a=(S.A||[]).find(x=>x.id===d.id),up={status:d.as};if(d.as==="approved"&&a&&!a.lab_code)up.lab_code=newCode();const{error}=await SB.from("applications").update(up).eq("id",d.id);if(error)return toast(t("eGen"),1);return vAdmin()}
+  if(d.auto){const{error}=await SB.from("applications").update({lab_code:newCode()}).eq("id",d.auto);if(error)return toast(t("eGen"),1);return vAdmin()}
+  if(d.da){if(!confirm(t("delQ")))return;const{error}=await SB.from("applications").delete().eq("id",d.da);if(error)return toast(t("eGen"),1);return vAdmin()}
+  if(d.unlock){const{error}=await SB.from("results").update({locked:false}).eq("application_id",d.unlock);if(error)return toast(t("eGen"),1);return vAdmin()}
+  if(d.drep){if(!confirm(t("delQ")))return;await SB.storage.from("reports").remove([d.path]);const{error}=await SB.from("reports").delete().eq("id",d.drep);if(error)return toast(t("eGen"),1);return vAdmin()}
+});
+
+/* ---------- documents: electronic confirmation ---------- */
+const DREF={ariza:"",yoriqnoma:"",maxfiylik:"",qabul:""};/* QMS procedure reference shown top right, e.g. "ДП СМ 07" */
+const DKINDS=["ariza","maxfiylik","yoriqnoma","qabul"],L=a=>a[LI[lang]];
+function docBody(kind,r,x){
+  const P=(Array.isArray(r.params)?r.params:[]).map(p=>p.n+(p.u?" ("+p.u+")":"")).join("; ")||"—",o=prof,nl="\n",
+  who=L(["Tashkilot","Ташкилот","Организация","Organisation"])+": "+o.org+nl+(o.lab?L(["Laboratoriya","Лаборатория","Лаборатория","Laboratory"])+": "+o.lab+nl:"")+(o.inn?L(["STIR","СТИР","ИНН","Tax ID"])+": "+o.inn+nl:"")+(o.region?L(["Hudud","Ҳудуд","Регион","Region"])+": "+o.region+nl:"")+L(["Aloqa","Алоқа","Контакты","Contact"])+": "+o.person+", "+o.phone+", "+o.email,
+  rd=L(["Raund","Раунд","Тур","Round"])+": "+r.code+" — "+r.title+nl+L(["Ko‘rsatkichlar","Кўрсаткичлар","Показатели","Parameters"])+": "+P,
+  to=L(["Kimga: «LABMETRICS CONSULTING» MChJ, malakani tekshirish provayderi (akkreditatsiya guvohnomasi O‘ZAK.MP.0009)","Кимга: «LABMETRICS CONSULTING» МЧЖ, малакани текшириш провайдери (аккредитация гувоҳномаси O‘ZAK.MP.0009)","Кому: ООО «LABMETRICS CONSULTING», провайдер проверки квалификации (свидетельство об аккредитации O‘ZAK.MP.0009)","To: LABMETRICS CONSULTING LLC, proficiency testing provider (accreditation certificate O‘ZAK.MP.0009)"]);
+  let b;
+  if(kind==="ariza")b=L([
+"Laboratoriya yuqoridagi malakani tekshirish raundida ishtirok etishni so‘raydi va quyidagilarni tasdiqlaydi:\n1. Raund shartlari, muddatlari va ko‘rsatkichlari bilan tanishgan.\n2. Namunalarni odatdagi (kundalik) ish tartibida, o‘zi qo‘llaydigan usullar bo‘yicha sinaydi.\n3. Natijalarni belgilangan muddatda shaxsiy kabinet orqali taqdim etadi.\n4. Ishtirok haqini tuzilgan shartnomaga muvofiq to‘laydi.\n5. Ushbu arizada va profilda ko‘rsatilgan ma’lumotlar to‘g‘ri.",
+"Лаборатория юқоридаги малакани текшириш раундида иштирок этишни сўрайди ва қуйидагиларни тасдиқлайди:\n1. Раунд шартлари, муддатлари ва кўрсаткичлари билан танишган.\n2. Намуналарни одатдаги (кундалик) иш тартибида, ўзи қўллайдиган усуллар бўйича синайди.\n3. Натижаларни белгиланган муддатда шахсий кабинет орқали тақдим этади.\n4. Иштирок ҳақини тузилган шартномага мувофиқ тўлайди.\n5. Ушбу аризада ва профилда кўрсатилган маълумотлар тўғри.",
+"Лаборатория просит включить её в число участников указанного тура проверки квалификации и подтверждает:\n1. С условиями, сроками и показателями тура ознакомлена.\n2. Образцы будут испытаны в обычном (рутинном) порядке, по применяемым в лаборатории методам.\n3. Результаты будут представлены в установленный срок через личный кабинет.\n4. Участие будет оплачено в соответствии с заключённым договором.\n5. Сведения, указанные в заявке и профиле, достоверны.",
+"The laboratory applies to take part in the proficiency testing round named above and confirms that:\n1. It has read the conditions, deadlines and parameters of the round.\n2. It will test the samples in its routine manner, using the methods it normally applies.\n3. It will submit results through the portal by the deadline.\n4. It will pay the participation fee as set out in the contract.\n5. The information in this application and in its profile is correct."]);
+  if(kind==="maxfiylik")b=L([
+"Tomonlar quyidagilarga rozi:\n1. Provayder laboratoriyaga maxfiy kod beradi; hisobotlarda natijalar faqat shu kod ostida ko‘rsatiladi.\n2. Provayder laboratoriyaning shaxsi va natijalarini uchinchi shaxslarga faqat laboratoriyaning yozma roziligi bilan yoki qonunchilikda belgilangan hollarda beradi.\n3. Laboratoriya natijalarni boshqa ishtirokchilar bilan solishtirmaydi, kelishmaydi va soxtalashtirmaydi; namunani boshqa laboratoriyaga sinash uchun bermaydi.\n4. Laboratoriya tayinlangan qiymatni raund yakunlanguncha aniqlashga yoki oshkor qilishga urinmaydi.\n5. Til biriktirish yoki soxtalashtirish aniqlansa, provayder natijalarni baholashdan chiqarishga haqli.\n6. Laboratoriya aloqa ma’lumotlari raundni o‘tkazish maqsadida qayta ishlanishiga rozi.",
+"Томонлар қуйидагиларга рози:\n1. Провайдер лабораторияга махфий код беради; ҳисоботларда натижалар фақат шу код остида кўрсатилади.\n2. Провайдер лабораториянинг шахси ва натижаларини учинчи шахсларга фақат лабораториянинг ёзма розилиги билан ёки қонунчиликда белгиланган ҳолларда беради.\n3. Лаборатория натижаларни бошқа иштирокчилар билан солиштирмайди, келишмайди ва сохталаштирмайди; намунани бошқа лабораторияга синаш учун бермайди.\n4. Лаборатория тайинланган қийматни раунд якунлангунча аниқлашга ёки ошкор қилишга уринмайди.\n5. Тил бириктириш ёки сохталаштириш аниқланса, провайдер натижаларни баҳолашдан чиқаришга ҳақли.\n6. Лаборатория алоқа маълумотлари раундни ўтказиш мақсадида қайта ишланишига рози.",
+"Стороны согласны в следующем:\n1. Провайдер присваивает лаборатории конфиденциальный код; в отчётах результаты приводятся только под этим кодом.\n2. Провайдер передаёт сведения о лаборатории и её результатах третьим лицам только с письменного согласия лаборатории либо в случаях, установленных законодательством.\n3. Лаборатория не сверяет и не согласовывает результаты с другими участниками, не фальсифицирует их и не передаёт образец для испытаний в другую лабораторию.\n4. Лаборатория не пытается установить или разгласить приписанное значение до завершения тура.\n5. При выявлении сговора или фальсификации провайдер вправе исключить результаты из оценки.\n6. Лаборатория согласна на обработку контактных данных в целях проведения тура.",
+"The parties agree that:\n1. The provider assigns the laboratory a confidential code; reports show results under that code only.\n2. The provider discloses the laboratory’s identity and results to third parties only with the laboratory’s written consent or where the law requires it.\n3. The laboratory does not compare or agree results with other participants, does not falsify them and does not pass the sample to another laboratory for testing.\n4. The laboratory does not try to find out or disclose the assigned value before the round is closed.\n5. If collusion or falsification is found, the provider may exclude the results from evaluation.\n6. The laboratory consents to the processing of its contact details for the purpose of running the round."]);
+  if(kind==="yoriqnoma")b=L([
+"Laboratoriya ushbu raund bo‘yicha ishtirokchi uchun yo‘riqnomani oldi va u bilan tanishdi, jumladan:\n1. Namunani qabul qilish, saqlash va sinovga tayyorlash tartibi.\n2. Aniqlanadigan ko‘rsatkichlar, o‘lchov birliklari va natijani yaxlitlash qoidalari.\n3. Natijalarni taqdim etish tartibi va oxirgi muddati: "+fd(r.results_until)+".\n4. Kengaytirilgan noaniqlikni (k=2) ko‘rsatish tartibi.\n5. Namuna shikastlangan yoki shubhali bo‘lsa, sinovni boshlamasdan provayderga xabar berish (info@lmcpt.uz).\nSavollar yuzaga kelsa, laboratoriya ularni sinovni boshlashdan oldin provayderga yuboradi.",
+"Лаборатория ушбу раунд бўйича иштирокчи учун йўриқномани олди ва у билан танишди, жумладан:\n1. Намунани қабул қилиш, сақлаш ва синовга тайёрлаш тартиби.\n2. Аниқланадиган кўрсаткичлар, ўлчов бирликлари ва натижани яхлитлаш қоидалари.\n3. Натижаларни тақдим этиш тартиби ва охирги муддати: "+fd(r.results_until)+".\n4. Кенгайтирилган ноаниқликни (k=2) кўрсатиш тартиби.\n5. Намуна шикастланган ёки шубҳали бўлса, синовни бошламасдан провайдерга хабар бериш (info@lmcpt.uz).\nСаволлар юзага келса, лаборатория уларни синовни бошлашдан олдин провайдерга юборади.",
+"Лаборатория получила инструкцию для участника данного тура и ознакомилась с ней, в том числе:\n1. Порядок приёма, хранения и подготовки образца к испытаниям.\n2. Определяемые показатели, единицы величин и правила округления результата.\n3. Порядок и крайний срок представления результатов: "+fd(r.results_until)+".\n4. Порядок указания расширенной неопределённости (k=2).\n5. Обязанность сообщить провайдеру до начала испытаний, если образец повреждён или вызывает сомнения (info@lmcpt.uz).\nВозникшие вопросы лаборатория направляет провайдеру до начала испытаний.",
+"The laboratory has received and read the instructions for participants in this round, including:\n1. How to receive, store and prepare the sample for testing.\n2. The parameters to determine, the units and the rounding rules.\n3. How and by when to submit results: "+fd(r.results_until)+".\n4. How to report expanded uncertainty (k=2).\n5. The duty to tell the provider before testing starts if the sample is damaged or doubtful (info@lmcpt.uz).\nThe laboratory will send any questions to the provider before testing starts."]);
+  if(kind==="qabul"){const c=x.cond==="1"?t("dC1"):t("dC0");
+    b=t("dRecv")+": "+fd(x.recv)+nl+t("dQty")+": "+x.qty+nl+t("dCond")+": "+c+(x.temp?nl+L(["Qabul paytidagi harorat","Қабул пайтидаги ҳарорат","Температура при получении","Temperature on receipt"])+": "+x.temp+" °C":"")+(x.rem?nl+L(["Izoh","Изоҳ","Примечание","Remarks"])+": "+x.rem:"")+nl+nl+L([
+"Laboratoriya namunani provayderdan qabul qilganini va uni yo‘riqnomada ko‘rsatilgan sharoitda saqlashini tasdiqlaydi.",
+"Лаборатория намунани провайдердан қабул қилганини ва уни йўриқномада кўрсатилган шароитда сақлашини тасдиқлайди.",
+"Лаборатория подтверждает получение образца от провайдера и его хранение в условиях, указанных в инструкции.",
+"The laboratory confirms that it has received the sample from the provider and stores it under the conditions given in the instructions."])}
+  return t("dk",kind).toUpperCase()+nl+nl+to+nl+nl+who+nl+nl+rd+nl+nl+b;
+}
+function qrSvg(txt){try{const q=qrcode(0,"M");q.addData(txt);q.make();return q.createSvgTag({cellSize:3,margin:2,scalable:true})}catch(e){return""}}
+function fdt(d){const x=new Date(d);if(isNaN(x))return esc(d);const p=n=>String(n).padStart(2,"0");return p(x.getDate())+"."+p(x.getMonth()+1)+"."+x.getFullYear()+" "+p(x.getHours())+":"+p(x.getMinutes())+" (UTC"+(-x.getTimezoneOffset()>=0?"+":"-")+p(Math.abs(x.getTimezoneOffset())/60|0)+")"}
+function paper(kind,text,ack){
+  const i=text.indexOf("\n"),tt=i>0?text.slice(0,i):text,rest=i>0?text.slice(i+1):"";
+  return`<div class="paper"><div class="ph"><img src="/logo-nav.svg" alt=""><div>${esc(t("dProv"))}<br><span>lmcpt.uz · info@lmcpt.uz</span></div>${DREF[kind]?`<span>${esc(DREF[kind])}</span>`:""}</div>
+  <div class="pb"><b class="tt">${esc(tt)}</b>${esc(rest)}</div>
+  ${ack?`<div class="stamp"><div><b class="st">✓ ${esc(t("dStamp"))}</b>${esc(ack.signer)}, ${esc(ack.position)}<br>${esc(t("dWhen"))}: ${fdt(ack.created_at)}<br>${esc(t("dCode"))}: <code>${esc(ack.code)}</code><br>${esc(t("dHash"))}: <code>${esc(ack.sha256)}</code><br><span>${esc(t("dVer"))}${esc(ack.code)}</span></div><div class="qr">${qrSvg("https://lmcpt.uz/kabinet/?v="+ack.code)}</div></div>`:""}</div>`;
+}
+async function vDocs(v,rounds,apps,my){
+  const mine=apps.filter(a=>a.status!=="rejected").map(a=>({a,r:rounds.find(r=>r.id===a.round_id)})).filter(x=>x.r);
+  if(!mine.length)return v.innerHTML=`<div class="note">${esc(t("noD"))}</div>`;
+  const{data}=await SB.from("doc_acks").select("*").in("application_id",mine.map(x=>x.a.id));if(my!==tab)return;const A=data||[],has=(a,k)=>A.find(x=>x.application_id===a&&x.kind===k);
+  if(S.doc){const m=mine.find(x=>x.a.id===S.doc.app),kind=S.doc.kind;if(m&&DKINDS.includes(kind)){const ack=has(m.a.id,kind),r=m.r;
+    if(ack)return v.innerHTML=`<p class="np" style="margin-bottom:14px"><button class="btn g s" data-dback>${esc(t("dBack"))}</button> <button class="btn s" data-dprint>${esc(t("dPrint"))}</button></p>`+paper(kind,ack.doc_text,ack);
+    const isQ=kind==="qabul",today=new Date().toISOString().slice(0,10);
+    v.innerHTML=`<p class="np" style="margin-bottom:14px"><button class="btn g s" data-dback>${esc(t("dBack"))}</button></p><div id="dprev">${paper(kind,docBody(kind,r,{recv:today,qty:1,cond:"1"}))}</div>
+    <form class="card stack dform np" id="fdoc" novalidate>${isQ?`<div class="grid"><label>${esc(t("dRecv"))}<input type="date" name="recv" required max="${today}" value="${today}"></label><label>${esc(t("dQty"))}<input name="qty" inputmode="numeric" required maxlength="3" value="1"></label></div>
+      <div class="grid"><label>${esc(t("dCond"))}<select name="cond"><option value="1">${esc(t("dC1"))}</option><option value="0">${esc(t("dC0"))}</option></select></label><label>${esc(t("dTemp"))}<input name="temp" inputmode="decimal" maxlength="6"></label></div>
+      <label>${esc(t("dRem"))}<input name="rem" maxlength="300"></label>`:""}
+      <div class="grid"><label>${esc(t("dWho"))}<input name="signer" required maxlength="120" value="${esc(prof.person||"")}"></label><label>${esc(t("dPos"))}<input name="pos" required maxlength="120"></label></div>
+      <label class="chk"><input type="checkbox" name="ok" required><span>${esc(t("dAgree"))}</span></label>
+      <div><button class="btn">${esc(t("dGo"))}</button></div></form>`;
+    const f=$("fdoc"),g=k=>String(new FormData(f).get(k)||"").trim(),xv=()=>({recv:g("recv"),qty:g("qty"),cond:g("cond"),temp:g("temp").replace(",","."),rem:g("rem")});
+    if(isQ)f.oninput=()=>{$("dprev").innerHTML=paper(kind,docBody(kind,r,xv()))};
+    f.onsubmit=async e=>{e.preventDefault();const x=xv();
+      if(g("signer").length<3||g("pos").length<2||!f.ok.checked)return toast(t("eFields"),1);
+      if(isQ&&(!/^\d{4}-\d\d-\d\d$/.test(x.recv)||x.recv>today||!/^[1-9]\d{0,2}$/.test(x.qty)||(x.temp&&!/^-?\d{1,3}(\.\d)?$/.test(x.temp))))return toast(t("eFields"),1);
+      if(!confirm(t("dQ")))return;const btn=f.querySelector("button");busy(btn,1);
+      const{error}=await SB.from("doc_acks").insert({application_id:m.a.id,kind,lang,doc_text:docBody(kind,r,x),signer:g("signer"),position:g("pos")});
+      if(error){busy(btn,0);return toast(t("eGen"),1)}toast(t("done"));vLab()};
+    return}}
+  S.doc=null;
+  v.innerHTML=`<div class="note" style="margin-bottom:14px">${esc(t("dIntro"))}</div>`+mine.map(({a,r})=>`<div class="card"><div class="row sp"><h2>${esc(r.code)} — ${esc(r.title)}</h2>${stTag("as",a.status)}</div><div class="dlist" style="margin-top:8px">${DKINDS.map(k=>{const x=has(a.id,k),late=k==="qabul"&&!(a.status==="approved"&&["running","evaluating","closed"].includes(r.status)),wait=k!=="ariza"&&a.status!=="approved";
+    return`<div class="row sp"><span>${esc(t("dk",k))}<br><span class="sm ${x?"":"mu"}">${x?"✓ "+esc(t("dSigned"))+" · "+fdt(x.created_at):esc(late||wait?t("dLater"):t("dNot"))}</span></span>${x||!(late||wait)?`<button class="btn ${x?"g":""} s" data-dopen="${a.id}" data-kind="${k}">${esc(t("dOpen"))}</button>`:""}</div>`}).join("")}</div></div>`).join("");
+}
+async function vAdmDocs(v,my){
+  const[d,pp,aa,rr]=await Promise.all([SB.from("doc_acks").select("*").order("created_at",{ascending:false}),SB.from("profiles").select("id,org,lab"),SB.from("applications").select("id,round_id"),SB.from("rounds").select("id,code")]);if(my!==tab)return;
+  const D=d.data||[],po=id=>(pp.data||[]).find(p=>p.id===id)||{},rc=id=>{const a=(aa.data||[]).find(x=>x.id===id);return a?((rr.data||[]).find(r=>r.id===a.round_id)||{}).code:""};
+  if(S.doc){const x=D.find(z=>z.id===S.doc.id);if(x)return v.innerHTML=`<p class="np" style="margin-bottom:14px"><button class="btn g s" data-dback>${esc(t("dBack"))}</button> <button class="btn s" data-dprint>${esc(t("dPrint"))}</button></p>`+paper(x.kind,x.doc_text,x)}
+  S.doc=null;
+  v.innerHTML=D.length?`<div class="tw"><table><thead><tr><th>${esc(t("date"))}</th><th>${esc(t("org"))}</th><th>${esc(t("vRound"))}</th><th>${esc(t("vKind"))}</th><th>${esc(t("dWho"))}</th><th>${esc(t("dCode"))}</th><th></th></tr></thead><tbody>${D.map(x=>`<tr><td>${fdt(x.created_at)}</td><td><b>${esc(po(x.lab_id).org||"—")}</b>${po(x.lab_id).lab?"<br>"+esc(po(x.lab_id).lab):""}</td><td>${esc(rc(x.application_id)||"—")}</td><td>${esc(t("dk",x.kind))}</td><td>${esc(x.signer)}<br><span class="mu sm">${esc(x.position)}</span></td><td><code>${esc(x.code)}</code></td><td><button class="btn s" data-dopen="${x.application_id}" data-kind="${x.kind}" data-did="${x.id}">${esc(t("dOpen"))}</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="note">${esc(t("none"))}</div>`;
+}
+async function vVerify(){
+  app.innerHTML=`<div class="card auth"><h1>${esc(t("vT"))}</h1><p class="mu">${esc(t("wait"))}</p></div>`;
+  const{data,error}=await SB.rpc("verify_doc",{p_code:S.v}),x=one(data);
+  app.innerHTML=`<div class="card auth stack"><h1>${esc(t("vT"))}</h1><p><code>${esc(S.v)}</code></p>${!error&&x?`<div class="note" style="border-color:var(--ok)"><b>✓ ${esc(t("vOk"))}</b></div><dl class="dl"><dt>${esc(t("vKind"))}</dt><dd>${esc(K.dk[x.kind]?t("dk",x.kind):x.kind)}</dd><dt>${esc(t("vRound"))}</dt><dd>${esc(x.round_code||"—")}</dd><dt>${esc(t("dWhen"))}</dt><dd>${fdt(x.signed_at)}</dd><dt>${esc(t("dHash"))}</dt><dd><code style="overflow-wrap:anywhere">${esc(x.sha256)}</code></dd></dl><p class="sm mu">${esc(t("vCmp"))}</p>`:`<div class="note">${esc(t(error?"eGen":"vNo"))}</div>`}<div><button class="btn g" id="vhome">${esc(t("vHome"))}</button></div></div>`;
+  $("vhome").onclick=()=>{S.v=null;S.vdone=1;history.replaceState(null,"","/kabinet/");draw()};
+}
+function newCode(){const used=new Set((S.A||[]).map(a=>a.lab_code).filter(Boolean));let c;do{c=String(100+crypto.getRandomValues(new Uint16Array(1))[0]%900)}while(used.has(c));used.add(c);if(S.A)S.A.push({lab_code:c});return c}
+app.addEventListener("change",async e=>{const d=e.target.dataset;
+  if(e.target.id==="rd"){S.rd=e.target.value;return vAdmin()}
+  if(!isAdm)return;
+  if(d.paid){const{error}=await SB.from("applications").update({paid:e.target.checked}).eq("id",d.paid);toast(error?t("eGen"):t("saved"),!!error)}
+  if(d.code){const{error}=await SB.from("applications").update({lab_code:e.target.value.trim()||null}).eq("id",d.code);toast(error?t("eGen"):t("saved"),!!error)}
+});
+app.addEventListener("submit",e=>{if(e.target.dataset.res)e.preventDefault()});
+$("lng").onchange=e=>{lang=e.target.value;try{localStorage.setItem("lmc-lang",lang)}catch(x){}draw()};
+$("out").onclick=async()=>{await SB.auth.signOut();user=null;prof=null;isAdm=false;S={};tab=null;draw()};
+boot();
+</script>
+</body>
+</html>
