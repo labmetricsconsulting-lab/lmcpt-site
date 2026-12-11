@@ -6,6 +6,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
 
+/docs/*
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'self'
+
 /kabinet/*
   ! X-Frame-Options
   ! Content-Security-Policy
