@@ -198,6 +198,7 @@ async function boot(){
   if(!tab||(isAdm?!/^a/.test(tab):/^a/.test(tab)))tab=isAdm?"aL":"tR";
   draw();
 }
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&user&&!isAdm&&prof&&prof.status==="pending")draw()});
 function draw(){
   document.documentElement.lang=lang==="oz"?"uz-Cyrl":lang;document.title=t("title")+" — LMC PT";
   $("lng").value=lang;$("bns").textContent=t("bnS");$("out").hidden=!user;$("out").textContent=t("out");
@@ -249,6 +250,7 @@ function stTag(kind,v){const c={open:"ok",running:"warn",evaluating:"mu",closed:
 function parList(r){const p=Array.isArray(r.params)?r.params:[];return p.length?p.map(x=>esc(x.n)+(x.u?" <span class='mu'>("+esc(x.u)+")</span>":"")).join(" · "):"—"}
 function datesHtml(r){return`<dl class="dl"><dt>${esc(t("dA"))}</dt><dd>${fd(r.apply_until)}</dd><dt>${esc(t("dS"))}</dt><dd>${fd(r.ship_date)}</dd><dt>${esc(t("dR"))}</dt><dd>${fd(r.results_until)}</dd><dt>${esc(t("dH"))}</dt><dd>${fd(r.report_date)}</dd></dl>`}
 async function vLab(){
+  if(prof&&prof.status!=="approved"){const p=await SB.from("profiles").select("*").eq("id",user.id).maybeSingle();if(p.data)prof=p.data}
   let head=`<h1>${esc(t("title"))}</h1><p class="mu">${esc(prof.org)}${prof.lab?" · "+esc(prof.lab):""}</p>`;
   if(prof.status==="pending")head+=`<div class="card" style="margin-top:18px"><h2>${esc(t("pendT"))}</h2><p style="margin-top:8px">${esc(t("pend"))}</p></div>`;
   if(prof.status==="blocked")head+=`<div class="note" style="margin-top:18px">${esc(t("blocked"))}</div>`;
