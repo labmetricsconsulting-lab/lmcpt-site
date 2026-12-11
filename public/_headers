@@ -13,6 +13,6 @@
 /kabinet/*
   ! X-Frame-Options
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-p6XoAZuOzwx1pBGWuTdyDijHNgG+3h/Q8Zkfci78QAs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://qlsmoyatxaxuqvzmcjkx.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-vzYD3E243pB7iM9Yi+lqEzGbPUqJ5j8AEeTAOPjNZ2k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://qlsmoyatxaxuqvzmcjkx.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
   X-Frame-Options: DENY
   Cache-Control: no-cache

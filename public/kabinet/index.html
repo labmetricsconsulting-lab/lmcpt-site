@@ -66,6 +66,9 @@ td input,td select{padding:7px 9px;font-size:14.5px;min-width:84px}
 .paper .ph{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:20px;font:600 12.5px/1.35 system-ui,sans-serif}
 .paper .ph img{width:44px;height:44px;flex:none}.paper .ph div{flex:1}.paper .ph span{font-weight:400;white-space:nowrap}
 .paper .pb{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14px}.paper th,.paper td{border:1px solid #111;padding:5px 8px;text-align:left;vertical-align:top}.paper th{background:#f1f1f1;font-weight:600}.paper h4{margin:14px 0 4px;font:700 15px Georgia,serif}.f01 td:first-child{width:52px;white-space:nowrap}.f01 td:nth-child(2){width:42%}
+.paper.f01{overflow-x:auto}@media(max-width:600px){.paper{padding:18px 12px}.paper table{font-size:12px;table-layout:fixed}.paper th,.paper td{padding:3px 4px;overflow-wrap:anywhere}.f01 td:first-child{width:34px}.f01 td:nth-child(2){width:auto}}
+.ftab{width:100%;border-collapse:collapse}.ftab th,.ftab td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.ftab input[type=text],.ftab input:not([type]){width:100%}
 .paper .pb b.tt{display:block;text-align:center;font-size:17px;letter-spacing:.02em;margin-bottom:6px}
 .stamp{margin-top:26px;border:2px solid #1d3fb8;border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:center;font:13px/1.5 system-ui,sans-serif;color:#10245f}
 .stamp b.st{display:block;font-size:13.5px;letter-spacing:.08em;color:#1d3fb8;margin-bottom:6px}
@@ -262,10 +265,12 @@ async function vLab(){
   const rounds=(rr.data||[]).filter(r=>r.status!=="draft"),apps=aa.data||[],ap=id=>apps.find(a=>a.round_id===id);
   if(tab==="tD")return vDocs(v,rounds,apps,my);
   if(tab==="tR"){
+    if(S.av){const a=apps.find(x=>x.id===S.av),r=a&&rounds.find(x=>x.id===a.round_id);if(a&&r)return v.innerHTML=`<p class="np" style="margin-bottom:14px"><button class="btn g s" data-av="">${esc(t("dBack"))}</button> <button class="btn s" data-dprint>${esc(t("dPrint"))}</button></p>`+f01Paper(r,a);S.av=null}
+    if(S.af){const r=rounds.find(x=>x.id===S.af);if(r&&r.status==="open"&&prof.status==="approved"&&!ap(r.id))return f01Form(v,r);S.af=null}
     v.innerHTML=rounds.length?rounds.map(r=>{const a=ap(r.id);return`<div class="card"><div class="row sp"><h2>${esc(r.code)} — ${esc(r.title)}</h2>${stTag("rs",r.status)}</div>
       <p class="sm" style="margin:10px 0"><b>${esc(t("prm"))}:</b> ${parList(r)}</p>${datesHtml(r)}${r.note?`<p class="sm mu" style="margin-top:10px;white-space:pre-line">${esc(r.note)}</p>`:""}
-      <div class="row" style="margin-top:14px">${a?stTag("as",a.status)+(a.status==="approved"?`<span class="tag ${a.paid?"ok":"warn"}">${esc(t(a.paid?"paid":"unpaid"))}</span>`:"")+(a.status==="new"?`<button class="btn d s" data-cancel="${a.id}">${esc(t("cancel"))}</button>`:""):
-        (r.status==="open"&&prof.status==="approved"?`<input placeholder="${esc(t("cmt"))}" maxlength="1000" id="c-${r.id}" style="flex:1;min-width:180px"><button class="btn" data-apply="${r.id}">${esc(t("apply"))}</button>`:"")}</div></div>`}).join(""):`<div class="note">${esc(t("noR"))}</div>`;
+      <div class="row" style="margin-top:14px">${a?stTag("as",a.status)+(a.status==="approved"?`<span class="tag ${a.paid?"ok":"warn"}">${esc(t(a.paid?"paid":"unpaid"))}</span>`:"")+(a.form&&a.form.m?`<button class="btn g s" data-av="${a.id}">${esc(F1("view"))}</button>`:"")+(a.status==="new"?`<button class="btn d s" data-cancel="${a.id}">${esc(t("cancel"))}</button>`:""):
+        (r.status==="open"&&prof.status==="approved"?`<button class="btn" data-af="${r.id}">${esc(F1("fill"))}</button>`:"")}</div></div>`}).join(""):`<div class="note">${esc(t("noR"))}</div>`;
     return;
   }
   const mine=apps.filter(a=>a.status==="approved").map(a=>({a,r:rounds.find(r=>r.id===a.round_id)})).filter(x=>x.r);
@@ -304,11 +309,18 @@ function vProfile(v){
    <div class="grid"><label>${esc(t("inn"))}<input name="inn" maxlength="9" inputmode="numeric" value="${esc(prof.inn||"")}"></label><label>${esc(t("lab"))}<input name="lab" maxlength="200" value="${esc(prof.lab||"")}"></label></div>
    <div class="grid"><label>${esc(t("person"))}<input name="person" required maxlength="120" value="${esc(prof.person)}"></label><label>${esc(t("phone"))}<input name="phone" required maxlength="30" value="${esc(prof.phone)}"></label></div>
    <div class="grid"><label>${esc(t("region"))}<input name="region" maxlength="80" value="${esc(prof.region||"")}"></label><label>${esc(t("email"))}<input value="${esc(prof.email)}" disabled></label></div>
+   <h2 style="margin-top:8px">${esc(F1("s1"))} <span class="mu sm">(${esc(DREF.ariza)})</span></h2>
+   <label>${esc(F1("legal"))}<input name="d_legal" maxlength="300" value="${esc(DT().legal||"")}"></label>
+   <label>${esc(F1("fact"))}<input name="d_fact" maxlength="300" value="${esc(DT().fact||"")}"></label>
+   <div class="grid"><label>${esc(F1("bank"))}<input name="d_bank" maxlength="150" value="${esc(DT().bank||"")}"></label><label>${esc(F1("acc"))}<input name="d_acc" maxlength="40" inputmode="numeric" value="${esc(DT().acc||"")}"></label><label>${esc(F1("mfo"))}<input name="d_mfo" maxlength="10" inputmode="numeric" value="${esc(DT().mfo||"")}"></label></div>
+   <label>${esc(F1("accr"))}<input name="d_accr" maxlength="60" placeholder="O‘ZAK.SL.0000" value="${esc(DT().accr||"")}"></label>
+   <label>${esc(F1("head"))}<input name="d_head" maxlength="300" value="${esc(DT().head||"")}"></label>
+   <label>${esc(F1("resp"))}<input name="d_resp" maxlength="300" value="${esc(DT().resp||"")}"></label>
    <div><button class="btn">${esc(t("saveP"))}</button></div></form>
    <form class="card stack" id="fw" novalidate><h2>${esc(t("chPass"))}</h2><label>${esc(t("newPass"))}<input name="p" type="password" minlength="8" required autocomplete="new-password"></label><div><button class="btn g">${esc(t("chPass"))}</button></div></form>`;
   $("fp").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),g=k=>String(f.get(k)||"").trim();
     if(g("org").length<2||g("person").length<2||g("phone").length<5)return toast(t("eFields"),1);if(g("inn")&&!/^[0-9]{9}$/.test(g("inn")))return toast(t("eInn"),1);
-    const{data,error}=await SB.from("profiles").update({org:g("org"),inn:g("inn")||null,lab:g("lab")||null,person:g("person"),phone:g("phone"),region:g("region")||null}).eq("id",user.id).select().maybeSingle();
+    const{data,error}=await SB.from("profiles").update({org:g("org"),inn:g("inn")||null,lab:g("lab")||null,person:g("person"),phone:g("phone"),region:g("region")||null,details:{legal:g("d_legal"),fact:g("d_fact"),bank:g("d_bank"),acc:g("d_acc"),mfo:g("d_mfo"),accr:g("d_accr"),head:g("d_head"),resp:g("d_resp")}}).eq("id",user.id).select().maybeSingle();
     if(error)return toast(t("eGen"),1);prof=data||prof;toast(t("saved"));draw()};
   pwForm();
 }
@@ -367,7 +379,8 @@ async function vAdmin(){
   const round=R.find(r=>r.id===S.rd),P=Array.isArray(round.params)?round.params:[];
   const{data:A0}=await SB.from("applications").select("*, profiles(org,lab,person,phone,email), results(*), app_scores(vals)").eq("round_id",S.rd).order("created_at");if(my!==tab)return;const A=A0||[];S.A=A;S.round=round;
   if(tab==="aA"){
-    v.innerHTML=sel+(A.length?`<div class="tw"><table><thead><tr><th>${esc(t("org"))}</th><th>${esc(t("date"))}</th><th>${esc(t("st"))}</th><th>${esc(t("code"))}</th><th>${esc(t("paid"))}</th><th>${esc(t("act"))}</th></tr></thead><tbody>${A.map(a=>`<tr><td><b>${esc(a.profiles.org)}</b>${a.profiles.lab?"<br>"+esc(a.profiles.lab):""}<br><span class="mu sm">${esc(a.profiles.person)} · ${esc(a.profiles.phone)}</span>${a.comment?`<br><span class="sm">«${esc(a.comment)}»</span>`:""}</td><td>${fd(a.created_at)}</td><td>${stTag("as",a.status)}</td>
+    if(S.av){const a=A.find(x=>x.id===S.av);if(a)return v.innerHTML=`<p class="np" style="margin-bottom:14px"><button class="btn g s" data-av="">${esc(t("dBack"))}</button> <button class="btn s" data-dprint>${esc(t("dPrint"))}</button></p>`+f01Paper(round,a);S.av=null}
+    v.innerHTML=sel+`<p style="margin-bottom:12px"><button class="btn g s" data-f01csv>${esc(F1("reg"))}</button></p>`+(A.length?`<div class="tw"><table><thead><tr><th>${esc(t("org"))}</th><th>${esc(t("date"))}</th><th>${esc(t("st"))}</th><th>${esc(t("code"))}</th><th>${esc(t("paid"))}</th><th>${esc(t("act"))}</th></tr></thead><tbody>${A.map(a=>`<tr><td><b>${esc(a.profiles.org)}</b>${a.profiles.lab?"<br>"+esc(a.profiles.lab):""}<br><span class="mu sm">${esc(a.profiles.person)} · ${esc(a.profiles.phone)}</span>${a.comment?`<br><span class="sm">«${esc(a.comment)}»</span>`:""}${a.form&&a.form.m?`<br><span class="sm mu">${a.form.m.filter(x=>x.on).length} × ${esc(t("prm"))} · ${esc(money(a.form.price||0))} · </span><button class="btn g s" data-av="${a.id}">${esc(DREF.ariza)}</button>`:""}</td><td>${fd(a.created_at)}</td><td>${stTag("as",a.status)}</td>
       <td><div class="row"><input value="${esc(a.lab_code||"")}" maxlength="20" style="width:92px" data-code="${a.id}" aria-label="${esc(t("code"))}"><button class="btn g s" data-auto="${a.id}">${esc(t("auto"))}</button></div></td>
       <td><input type="checkbox" ${a.paid?"checked":""} data-paid="${a.id}" aria-label="${esc(t("paid"))}"></td>
       <td><div class="row">${a.status!=="approved"?`<button class="btn s" data-as="approved" data-id="${a.id}">${esc(t("approve"))}</button>`:""}${a.status!=="rejected"?`<button class="btn g s" data-as="rejected" data-id="${a.id}">${esc(t("reject"))}</button>`:""}<button class="btn d s" data-da="${a.id}">${esc(t("del"))}</button></div></td></tr>`).join("")}</tbody></table></div>`:`<div class="note">${esc(t("none"))}</div>`);
@@ -390,15 +403,99 @@ async function vAdmin(){
     const rs=await Promise.all(Object.keys(m).map(id=>SB.from("app_scores").upsert({application_id:id,vals:Array.from({length:P.length},(_,i)=>(m[id][i]||"").slice(0,12))},{onConflict:"application_id"})));const bad=rs.some(r=>r.error);toast(bad?t("eGen"):t("saved"),bad);if(!bad)vAdmin()};
 }
 
+
+/* ---------- DP SM 03:F01 — application form ---------- */
+const F1T={s1:["Laboratoriya haqida umumiy ma’lumot","Лаборатория ҳақида умумий маълумот","Общие сведения о лаборатории","General information about the laboratory"],
+ legal:["Yuridik manzil","Юридик манзил","Юридический адрес","Registered address"],fact:["Haqiqiy manzil","Ҳақиқий манзил","Фактический адрес","Actual address"],
+ bank:["Bank","Банк","Банк","Bank"],acc:["Hisob raqami","Ҳисоб рақами","Р/счёт","Account no."],mfo:["MFO","МФО","МФО","Bank code (MFO)"],
+ accr:["Akkreditatsiya raqami","Аккредитация рақами","Номер аккредитации","Accreditation number"],
+ head:["Laboratoriya rahbari (F.I.Sh., lavozimi, telefon, e-mail)","Лаборатория раҳбари (Ф.И.Ш., лавозими, телефон, e-mail)","Руководитель лаборатории (ФИО, должность, телефон, email)","Head of laboratory (name, position, phone, e-mail)"],
+ resp:["Mas’ul ijrochi (F.I.Sh., lavozimi, telefon, e-mail)","Масъул ижрочи (Ф.И.Ш., лавозими, телефон, e-mail)","Ответственный исполнитель (ФИО, должность, телефон, email)","Responsible person (name, position, phone, e-mail)"],
+ name:["Laboratoriyaning to‘liq nomi","Лабораториянинг тўлиқ номи","Полное наименование лаборатории","Full name of the laboratory"],inn:["STIR","СТИР","ИНН","Tax ID (INN)"],
+ title:["MALAKANI TEKSHIRISHNI O‘TKAZISH UCHUN ARIZA","МАЛАКАНИ ТЕКШИРИШНИ ЎТКАЗИШ УЧУН АРИЗА","ЗАЯВКА НА ПРОВЕДЕНИЕ ПРОВЕРКИ КВАЛИФИКАЦИИ","APPLICATION FOR PROFICIENCY TESTING"],
+ s2:["O‘lchash usuli","Ўлчаш усули","Методика измерений","Measurement method"],par:["Ko‘rsatkich","Кўрсаткич","Показатель","Parameter"],
+ meth:["Aniqlash usuli","Аниқлаш усули","Метод определения","Method of determination"],nd:["Me’yoriy hujjat","Меъёрий ҳужжат","НД","Normative document"],
+ cost:["Ishtirok narxi, so‘m (QQSsiz)","Иштирок нархи, сўм (ҚҚСсиз)","Стоимость участия, сум (без НДС)","Fee, UZS (excl. VAT)"],on:["Qatnashadi","Қатнашади","Участвует","Participates"],
+ yes:["Ha","Ҳа","Да","Yes"],no:["Yo‘q","Йўқ","Нет","No"],total:["Jami","Жами","Итого","Total"],
+ s3:["Namunalarni yetkazib berish manzili","Намуналарни етказиб бериш манзили","Адрес для доставки образцов","Sample delivery address"],
+ rc:["Qabul qiluvchi (F.I.Sh., lavozimi)","Қабул қилувчи (Ф.И.Ш., лавозими)","Получатель (ФИО, должность)","Recipient (name, position)"],addr:["Yetkazib berish manzili","Етказиб бериш манзили","Адрес доставки","Delivery address"],tel:["Aloqa telefoni","Алоқа телефони","Контактный телефон","Contact phone"],
+ dlv:["Yetkazib berish","Етказиб бериш","Доставка","Delivery"],d1:["Ariza beruvchi hisobidan (o‘zi olib ketadi)","Ариза берувчи ҳисобидан (ўзи олиб кетади)","За счёт средств заявителя","At the applicant’s expense"],d2:["Pochta / ekspress-yetkazib berish (xarajat shartnomaga kiritiladi)","Почта / экспресс-етказиб бериш (харажат шартномага киритилади)","Почтой / экспресс-доставкой (затраты будут включены в договор)","By post / express delivery (cost included in the contract)"],
+ s4:["Ishtirokchi majburiyatlari","Иштирокчи мажбуриятлари","Обязательства участника","Participant’s commitments"],
+ c1:["MTD dasturida ishtirok etishga tayyorligimni tasdiqlayman","МТД дастурида иштирок этишга тайёрлигимни тасдиқлайман","Подтверждаю готовность участвовать в программе ППК","I confirm readiness to take part in the PT programme"],
+ c2:["O‘lchashlarni belgilangan muddatlarda bajarishni kafolatlayman","Ўлчашларни белгиланган муддатларда бажаришни кафолатлайман","Гарантирую выполнение измерений в установленные сроки","I guarantee that measurements will be made within the set deadlines"],
+ s5:["Imzo","Имзо","Подпись","Signature"],signer:["Mas’ul shaxs (F.I.Sh.)","Масъул шахс (Ф.И.Ш.)","Ответственное лицо (ФИО)","Responsible person (name)"],pos:["Lavozimi","Лавозими","Должность","Position"],date:["Ariza berilgan sana","Ариза берилган сана","Дата подачи заявки","Date of application"],
+ fill:["Ariza to‘ldirish","Ариза тўлдириш","Заполнить заявку","Fill in the application"],send:["Arizani imzolab yuborish","Аризани имзолаб юбориш","Подписать и отправить заявку","Sign and submit"],view:["Arizani ko‘rish","Аризани кўриш","Посмотреть заявку","View application"],
+ need:["Ariza berishdan oldin «Profil» bo‘limida laboratoriya haqidagi ma’lumotlarni to‘ldiring: yuridik manzil, STIR, rahbar va mas’ul ijrochi.","Ариза беришдан олдин «Профил» бўлимида лаборатория ҳақидаги маълумотларни тўлдиринг: юридик манзил, СТИР, раҳбар ва масъул ижрочи.","Перед подачей заявки заполните сведения о лаборатории в разделе «Профиль»: юридический адрес, ИНН, руководитель и ответственный исполнитель.","Before applying, complete the laboratory details in “Profile”: registered address, tax ID, head and responsible person."],
+ goP:["Profilni to‘ldirish","Профилни тўлдириш","Заполнить профиль","Complete profile"],one:["Kamida bitta ko‘rsatkichni tanlang va uning usulini ko‘rsating.","Камида битта кўрсаткични танланг ва унинг усулини кўрсатинг.","Выберите хотя бы один показатель и укажите метод.","Select at least one parameter and state its method."],
+ esig:["Elektron tasdiqlangan","Электрон тасдиқланган","Подтверждено электронно","Confirmed electronically"],reg:["Arizalar reyestri (CSV)","Аризалар реестри (CSV)","Реестр заявок (CSV)","Applications register (CSV)"],
+ rnd:["Dastur (raund)","Дастур (раунд)","Программа (тур)","Programme (round)"],cm:["Izoh","Изоҳ","Примечание","Comment"]},
+ F1=k=>L(F1T[k]),DT=()=>(prof&&prof.details)||{},money=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," "),f01Price=n=>n>0?4500000+2500000*(n-1):0;
+function f01Form(v,r){
+  const d=DT(),P=Array.isArray(r.params)?r.params:[],miss=!(prof.org&&prof.inn&&d.legal&&d.head&&d.resp);
+  if(miss)return v.innerHTML=`<p style="margin-bottom:14px"><button class="btn g s" data-af="">${esc(t("dBack"))}</button></p><div class="card stack"><h2>${esc(r.code)} — ${esc(r.title)}</h2><div class="note">${esc(F1("need"))}</div><div><button class="btn" data-tab="tP">${esc(F1("goP"))}</button></div></div>`;
+  v.innerHTML=`<p style="margin-bottom:14px"><button class="btn g s" data-af="">${esc(t("dBack"))}</button></p>
+  <form class="card stack" id="f01" novalidate><div class="row sp"><h2>${esc(F1("title"))}</h2><span class="tag mu">${esc(DREF.ariza)}</span></div>
+   <p class="sm"><b>${esc(F1("rnd"))}:</b> ${esc(r.code)} — ${esc(r.title)}</p>
+   <h2>1. ${esc(F1("s1"))}</h2>
+   <dl class="dl"><dt>${esc(F1("name"))}</dt><dd>${esc(prof.org)}${prof.lab?" · "+esc(prof.lab):""}</dd><dt>${esc(F1("legal"))}</dt><dd>${esc(d.legal)}</dd><dt>${esc(F1("inn"))}</dt><dd>${esc(prof.inn)}</dd><dt>${esc(F1("accr"))}</dt><dd>${esc(d.accr||"—")}</dd><dt>${esc(F1("head"))}</dt><dd>${esc(d.head)}</dd><dt>${esc(F1("resp"))}</dt><dd>${esc(d.resp)}</dd></dl>
+   <p class="sm mu"><button type="button" class="btn g s" data-tab="tP">${esc(F1("goP"))}</button></p>
+   <h2>2. ${esc(F1("s2"))}</h2>
+   <div class="tw"><table class="ftab"><thead><tr><th>${esc(F1("on"))}</th><th>${esc(F1("par"))}</th><th>${esc(F1("meth"))}</th><th>${esc(F1("nd"))}</th><th>${esc(F1("cost"))}</th></tr></thead><tbody>
+   ${P.map((p,i)=>`<tr><td><input type="checkbox" name="on${i}" ${i===0?"checked":""}></td><td>${esc(p.n)}${p.u?" <span class='mu sm'>("+esc(p.u)+")</span>":""}</td><td><input name="m${i}" maxlength="120"></td><td><input name="nd${i}" maxlength="120"></td><td id="pc${i}" style="white-space:nowrap"></td></tr>`).join("")}
+   <tr><td></td><td colspan="3"><b>${esc(F1("total"))}</b></td><td><b id="ptot" style="white-space:nowrap"></b></td></tr></tbody></table></div>
+   <h2>3. ${esc(F1("s3"))}</h2>
+   <div class="grid"><label>${esc(F1("rc"))}<input name="rc" required maxlength="200"></label><label>${esc(F1("tel"))}<input name="tel" required maxlength="30" inputmode="tel" value="${esc(prof.phone||"")}"></label></div>
+   <label>${esc(F1("addr"))}<input name="addr" required maxlength="300" value="${esc(d.fact||d.legal||"")}"></label>
+   <label class="chk"><input type="radio" name="dlv" value="1"> <span>${esc(F1("d1"))}</span></label>
+   <label class="chk"><input type="radio" name="dlv" value="2" checked> <span>${esc(F1("d2"))}</span></label>
+   <h2>4. ${esc(F1("s4"))}</h2>
+   <label class="chk"><input type="checkbox" name="c1"> <span>${esc(F1("c1"))} № ${esc(r.code)}</span></label>
+   <label class="chk"><input type="checkbox" name="c2"> <span>${esc(F1("c2"))}</span></label>
+   <h2>5. ${esc(F1("s5"))}</h2>
+   <div class="grid"><label>${esc(F1("signer"))}<input name="signer" required maxlength="120" value="${esc(prof.person||"")}"></label><label>${esc(F1("pos"))}<input name="pos" required maxlength="120"></label></div>
+   <label>${esc(F1("cm"))}<input name="cmt" maxlength="1000"></label>
+   <div><button class="btn">${esc(F1("send"))}</button></div></form>`;
+  const f=$("f01"),calc=()=>{let n=0;P.forEach((p,i)=>{const on=f["on"+i].checked;$("pc"+i).textContent=on?money(n===0?4500000:2500000):"—";if(on)n++});$("ptot").textContent=n?money(f01Price(n)):"—";return n};
+  f.addEventListener("change",calc);calc();
+  f.onsubmit=async e=>{e.preventDefault();const g=k=>String((f[k]&&f[k].value)||"").trim(),n=calc();
+    const m=P.map((p,i)=>({n:p.n,u:p.u||"",on:f["on"+i].checked,meth:g("m"+i).slice(0,120),nd:g("nd"+i).slice(0,120)}));
+    if(!n||m.some(x=>x.on&&x.meth.length<2))return toast(F1("one"),1);
+    if(g("rc").length<2||g("addr").length<5||g("tel").length<5||g("signer").length<2||g("pos").length<2||!f.c1.checked||!f.c2.checked)return toast(t("eFields"),1);
+    const b=f.querySelector("button.btn:not(.g)");busy(b,1);
+    const form={v:1,ref:"DP SM 03:F01",lang,s1:{org:prof.org,lab:prof.lab||"",inn:prof.inn||"",legal:d.legal||"",fact:d.fact||"",bank:d.bank||"",acc:d.acc||"",mfo:d.mfo||"",accr:d.accr||"",head:d.head||"",resp:d.resp||""},m,rc:g("rc"),addr:g("addr"),tel:g("tel"),dlv:g("dlv")==="1"?1:2,c1:true,c2:true,signer:g("signer"),pos:g("pos"),price:f01Price(n),cur:"UZS"};
+    const{error}=await SB.from("applications").insert({round_id:r.id,lab_id:user.id,comment:g("cmt")?g("cmt").slice(0,1000):null,form});
+    if(error){busy(b,0);return toast(t("eGen"),1)}S.af=null;toast(t("done"));vLab()};
+}
+function f01Paper(r,a){
+  const F=a.form||{},s=F.s1||{},M=F.m||[],row=(n,k,val)=>`<tr><td>${n}</td><td>${esc(k)}</td><td>${esc(val||"—")}</td></tr>`;let c=0;
+  return`<div class="paper f01"><div class="ph"><img src="/logo-nav.svg" alt=""><div>${esc(t("dProv"))}<br><span>lmcpt.uz · info@lmcpt.uz</span></div><span>${esc(DREF.ariza)}</span></div>
+  <div class="pb" style="white-space:normal"><b class="tt">${esc(F1("title"))}</b><p style="text-align:center;margin:0 0 10px">${esc(F1("rnd"))}: ${esc(r.code)} — ${esc(r.title)}</p>
+  <h4>1. ${esc(F1("s1"))}</h4><table>${row("1.1",F1("name"),s.org+(s.lab?" · "+s.lab:""))}${row("1.2",F1("legal"),s.legal)}${row("1.3",F1("fact"),s.fact)}${row("1.4",F1("inn"),s.inn)}${row("1.5",F1("bank"),s.bank)}${row("1.6",F1("acc"),s.acc)}${row("1.7",F1("mfo"),s.mfo)}${row("1.8",F1("accr"),s.accr)}${row("1.9",F1("head"),s.head)}${row("1.10",F1("resp"),s.resp)}</table>
+  <h4>2. ${esc(F1("s2"))}</h4><table><tr><th>№</th><th>${esc(F1("par"))}</th><th>${esc(F1("meth"))}</th><th>${esc(F1("nd"))}</th><th>${esc(F1("cost"))}</th><th>${esc(F1("on"))}</th></tr>${M.map((x,i)=>`<tr><td>2.${i+1}</td><td>${esc(x.n)}${x.u?" ("+esc(x.u)+")":""}</td><td>${esc(x.meth||"—")}</td><td>${esc(x.nd||"—")}</td><td>${x.on?esc(money(c++===0?4500000:2500000)):"—"}</td><td>${esc(F1(x.on?"yes":"no"))}</td></tr>`).join("")}<tr><td></td><td colspan="3"><b>${esc(F1("total"))}</b></td><td colspan="2"><b>${esc(money(F.price||0))}</b></td></tr></table>
+  <h4>3. ${esc(F1("s3"))}</h4><table>${row("3.1",F1("rc"),F.rc)}${row("3.2",F1("addr"),F.addr)}${row("3.3",F1("tel"),F.tel)}${row("",F1("dlv"),F1(F.dlv===1?"d1":"d2"))}</table>
+  <h4>4. ${esc(F1("s4"))}</h4><p style="margin:4px 0">☑ ${esc(F1("c1"))} № ${esc(r.code)}<br>☑ ${esc(F1("c2"))}</p>
+  ${a.comment?`<p style="margin:8px 0"><b>${esc(F1("cm"))}:</b> ${esc(a.comment)}</p>`:""}
+  <h4>5. ${esc(F1("s5"))}</h4></div>
+  <div class="stamp"><div><b class="st">✓ ${esc(F1("esig"))}</b>${esc(F.signer||"")}, ${esc(F.pos||"")}<br>${esc(F1("date"))}: ${fdt(a.created_at)}<br><span>ID: ${esc(a.id)}</span></div></div></div>`;
+}
+function f01Csv(){
+  const A=S.A||[],r=S.round||{},q=x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"',H=["№","Дата поступления заявки","Заказчик / участник","Контактное лицо","Схема ПК / предмет заявки","Результат рассмотрения","Показатели","Стоимость, сум (без НДС)","Примечание"];
+  const rows=A.map((a,i)=>{const F=a.form||{},p=a.profiles||{};return[i+1,String(a.created_at).slice(0,10),(F.s1&&F.s1.org)||p.org,(F.signer?F.signer+", "+(F.pos||"")+", ":"")+(p.phone||"")+", "+(p.email||""),r.code+" — "+r.title,a.status,(F.m||[]).filter(x=>x.on).map(x=>x.n).join("; "),F.price||"",a.comment||""].map(q).join(";")});
+  const u=URL.createObjectURL(new Blob(["﻿"+H.map(q).join(";")+"\n"+rows.join("\n")],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="DP-SM-03-F02_"+(r.code||"reyestr")+".csv";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+
 /* ---------- events ---------- */
 app.addEventListener("click",async e=>{
   const b=e.target.closest("button,[data-tab]");if(!b)return;const d=b.dataset;
   if(d.auth!=null){S.reg=d.auth==="1";return vAuth()}
-  if(d.tab){tab=d.tab;S.er=null;S.tmp=null;S.doc=null;return draw()}
+  if(d.tab){tab=d.tab;S.er=null;S.tmp=null;S.doc=null;S.af=null;S.av=null;return draw()}
   if(d.dopen){S.doc={app:d.dopen,kind:d.kind,id:d.did||null};return draw()}
   if(d.dback!=null){S.doc=null;return draw()}
   if(d.dprint!=null)return window.print();
   if(d.apply){const c=$("c-"+d.apply);busy(b,1);const{error}=await SB.from("applications").insert({round_id:d.apply,lab_id:user.id,comment:c&&c.value.trim()?c.value.trim().slice(0,1000):null});if(error){busy(b,0);return toast(t("eGen"),1)}toast(t("done"));return vLab()}
+  if(d.af!=null){S.af=d.af||null;S.av=null;return draw()}
+  if(d.av!=null){S.av=d.av||null;S.af=null;return draw()}
+  if(d.f01csv!=null)return f01Csv();
   if(d.cancel){if(!confirm(t("delQ")))return;const{error}=await SB.from("applications").delete().eq("id",d.cancel);if(error)return toast(t("eGen"),1);return vLab()}
   if(d.dlp)return dl("protocols",d.dlp);
   if(d.dlr)return dl("reports",d.dlr);
@@ -417,8 +514,8 @@ app.addEventListener("click",async e=>{
 });
 
 /* ---------- documents: electronic confirmation ---------- */
-const DREF={ariza:"",yoriqnoma:"",maxfiylik:"",qabul:""};/* QMS procedure reference shown top right, e.g. "ДП СМ 07" */
-const DKINDS=["ariza","maxfiylik","yoriqnoma","qabul"],L=a=>a[LI[lang]];
+const DREF_={ariza:"03:F01",yoriqnoma:"06:F03",maxfiylik:"06:F04",qabul:"06:F02"},DREF=new Proxy({},{get:(o,k)=>DREF_[k]?L(["DP SM ","ДП СМ ","ДП СМ ","DP SM "])+DREF_[k]:""});/* QMS procedure reference shown top right, e.g. "ДП СМ 07" */
+const DKINDS=["maxfiylik","yoriqnoma","qabul"],L=a=>a[LI[lang]];
 function docBody(kind,r,x){
   const P=(Array.isArray(r.params)?r.params:[]).map(p=>p.n+(p.u?" ("+p.u+")":"")).join("; ")||"—",o=prof,nl="\n",
   who=L(["Tashkilot","Ташкилот","Организация","Organisation"])+": "+o.org+nl+(o.lab?L(["Laboratoriya","Лаборатория","Лаборатория","Laboratory"])+": "+o.lab+nl:"")+(o.inn?L(["STIR","СТИР","ИНН","Tax ID"])+": "+o.inn+nl:"")+(o.region?L(["Hudud","Ҳудуд","Регион","Region"])+": "+o.region+nl:"")+L(["Aloqa","Алоқа","Контакты","Contact"])+": "+o.person+", "+o.phone+", "+o.email,
@@ -431,10 +528,10 @@ function docBody(kind,r,x){
 "Лаборатория просит включить её в число участников указанного тура проверки квалификации и подтверждает:\n1. С условиями, сроками и показателями тура ознакомлена.\n2. Образцы будут испытаны в обычном (рутинном) порядке, по применяемым в лаборатории методам.\n3. Результаты будут представлены в установленный срок через личный кабинет.\n4. Участие будет оплачено в соответствии с заключённым договором.\n5. Сведения, указанные в заявке и профиле, достоверны.",
 "The laboratory applies to take part in the proficiency testing round named above and confirms that:\n1. It has read the conditions, deadlines and parameters of the round.\n2. It will test the samples in its routine manner, using the methods it normally applies.\n3. It will submit results through the portal by the deadline.\n4. It will pay the participation fee as set out in the contract.\n5. The information in this application and in its profile is correct."]);
   if(kind==="maxfiylik")b=L([
-"Tomonlar quyidagilarga rozi:\n1. Provayder laboratoriyaga maxfiy kod beradi; hisobotlarda natijalar faqat shu kod ostida ko‘rsatiladi.\n2. Provayder laboratoriyaning shaxsi va natijalarini uchinchi shaxslarga faqat laboratoriyaning yozma roziligi bilan yoki qonunchilikda belgilangan hollarda beradi.\n3. Laboratoriya natijalarni boshqa ishtirokchilar bilan solishtirmaydi, kelishmaydi va soxtalashtirmaydi; namunani boshqa laboratoriyaga sinash uchun bermaydi.\n4. Laboratoriya tayinlangan qiymatni raund yakunlanguncha aniqlashga yoki oshkor qilishga urinmaydi.\n5. Til biriktirish yoki soxtalashtirish aniqlansa, provayder natijalarni baholashdan chiqarishga haqli.\n6. Laboratoriya aloqa ma’lumotlari raundni o‘tkazish maqsadida qayta ishlanishiga rozi.",
-"Томонлар қуйидагиларга рози:\n1. Провайдер лабораторияга махфий код беради; ҳисоботларда натижалар фақат шу код остида кўрсатилади.\n2. Провайдер лабораториянинг шахси ва натижаларини учинчи шахсларга фақат лабораториянинг ёзма розилиги билан ёки қонунчиликда белгиланган ҳолларда беради.\n3. Лаборатория натижаларни бошқа иштирокчилар билан солиштирмайди, келишмайди ва сохталаштирмайди; намунани бошқа лабораторияга синаш учун бермайди.\n4. Лаборатория тайинланган қийматни раунд якунлангунча аниқлашга ёки ошкор қилишга уринмайди.\n5. Тил бириктириш ёки сохталаштириш аниқланса, провайдер натижаларни баҳолашдан чиқаришга ҳақли.\n6. Лаборатория алоқа маълумотлари раундни ўтказиш мақсадида қайта ишланишига рози.",
-"Стороны согласны в следующем:\n1. Провайдер присваивает лаборатории конфиденциальный код; в отчётах результаты приводятся только под этим кодом.\n2. Провайдер передаёт сведения о лаборатории и её результатах третьим лицам только с письменного согласия лаборатории либо в случаях, установленных законодательством.\n3. Лаборатория не сверяет и не согласовывает результаты с другими участниками, не фальсифицирует их и не передаёт образец для испытаний в другую лабораторию.\n4. Лаборатория не пытается установить или разгласить приписанное значение до завершения тура.\n5. При выявлении сговора или фальсификации провайдер вправе исключить результаты из оценки.\n6. Лаборатория согласна на обработку контактных данных в целях проведения тура.",
-"The parties agree that:\n1. The provider assigns the laboratory a confidential code; reports show results under that code only.\n2. The provider discloses the laboratory’s identity and results to third parties only with the laboratory’s written consent or where the law requires it.\n3. The laboratory does not compare or agree results with other participants, does not falsify them and does not pass the sample to another laboratory for testing.\n4. The laboratory does not try to find out or disclose the assigned value before the round is closed.\n5. If collusion or falsification is found, the provider may exclude the results from evaluation.\n6. The laboratory consents to the processing of its contact details for the purpose of running the round."]);
+"Provayder — «LABMETRICS CONSULTING» MChJ quyidagilarni kafolatlaydi: ishtirokchining kimligi faqat malakani tekshirish dasturini o‘tkazishga jalb etilgan shaxslarga ma’lum; ishtirokchi taqdim etgan barcha ma’lumotlar maxfiy hisoblanadi; o‘lchash natijalari va faoliyat ko‘rsatkichlari faqat ishtirokchi kodi bilan bog‘lanadi hamda ishtirokchining yozma roziligisiz oshkor etilmaydi va uchinchi shaxslarga berilmaydi, DP SM 01 ning 4.6 va 4.7-bandlarida nazarda tutilgan hollar bundan mustasno.\n\nIshtirokchi quyidagilarni o‘z zimmasiga oladi: yakuniy hisobot chiqarilgunga qadar namunalar va belgilangan qiymatlar to‘g‘risidagi ma’lumotlarni oshkor etmaslik; natijalarni boshqa ishtirokchilar bilan kelishmaslik (til biriktirishga yo‘l qo‘ymaslik); o‘z ishtiroki haqidagi ma’lumotlardan hisobot mazmunini buzmasdan va boshqa ishtirokchilarning natijalarini oshkor etmasdan foydalanish.",
+"Провайдер — «LABMETRICS CONSULTING» МЧЖ қуйидагиларни кафолатлайди: иштирокчининг кимлиги фақат малакани текшириш дастурини ўтказишга жалб этилган шахсларга маълум; иштирокчи тақдим этган барча маълумотлар махфий ҳисобланади; ўлчаш натижалари ва фаолият кўрсаткичлари фақат иштирокчи коди билан боғланади ҳамда иштирокчининг ёзма розилигисиз ошкор этилмайди ва учинчи шахсларга берилмайди, ДП СМ 01 нинг 4.6 ва 4.7-бандларида назарда тутилган ҳоллар бундан мустасно.\n\nИштирокчи қуйидагиларни ўз зиммасига олади: якуний ҳисобот чиқарилгунга қадар намуналар ва белгиланган қийматлар тўғрисидаги маълумотларни ошкор этмаслик; натижаларни бошқа иштирокчилар билан келишмаслик (тил бириктиришга йўл қўймаслик); ўз иштироки ҳақидаги маълумотлардан ҳисобот мазмунини бузмасдан ва бошқа иштирокчиларнинг натижаларини ошкор этмасдан фойдаланиш.",
+"Провайдер ООО «LABMETRICS CONSULTING» гарантирует, что: идентификация участника известна только лицам, привлечённым к проведению программы проверки квалификации; вся информация, предоставленная участником, рассматривается как конфиденциальная; результаты измерений и показатели функционирования соотносятся только с кодом участника и не подлежат разглашению или передаче третьим лицам без письменного согласия участника, за исключением случаев, предусмотренных пп. 4.6 и 4.7 ДП СМ 01.\n\nУчастник обязуется: не разглашать сведения об образцах и приписанных значениях до выпуска итогового отчёта; не согласовывать результаты с другими участниками (не допускать сговора); использовать сведения о своём участии без искажения содержания отчёта и без раскрытия результатов других участников.",
+"The provider, LABMETRICS CONSULTING LLC, guarantees that: the identity of the participant is known only to persons involved in running the proficiency testing programme; all information supplied by the participant is treated as confidential; measurement results and performance scores are linked only to the participant’s code and are not disclosed or passed to third parties without the participant’s written consent, except in the cases provided for in clauses 4.6 and 4.7 of DP SM 01.\n\nThe participant undertakes: not to disclose information about the samples and assigned values before the final report is issued; not to agree results with other participants (no collusion); to use information about its participation without distorting the content of the report and without disclosing the results of other participants."]);
   if(kind==="yoriqnoma")b=L([
 "Laboratoriya ushbu raund bo‘yicha ishtirokchi uchun yo‘riqnomani oldi va u bilan tanishdi, jumladan:\n1. Namunani qabul qilish, saqlash va sinovga tayyorlash tartibi.\n2. Aniqlanadigan ko‘rsatkichlar, o‘lchov birliklari va natijani yaxlitlash qoidalari.\n3. Natijalarni taqdim etish tartibi va oxirgi muddati: "+fd(r.results_until)+".\n4. Kengaytirilgan noaniqlikni (k=2) ko‘rsatish tartibi.\n5. Namuna shikastlangan yoki shubhali bo‘lsa, sinovni boshlamasdan provayderga xabar berish (info@lmcpt.uz).\nSavollar yuzaga kelsa, laboratoriya ularni sinovni boshlashdan oldin provayderga yuboradi.",
 "Лаборатория ушбу раунд бўйича иштирокчи учун йўриқномани олди ва у билан танишди, жумладан:\n1. Намунани қабул қилиш, сақлаш ва синовга тайёрлаш тартиби.\n2. Аниқланадиган кўрсаткичлар, ўлчов бирликлари ва натижани яхлитлаш қоидалари.\n3. Натижаларни тақдим этиш тартиби ва охирги муддати: "+fd(r.results_until)+".\n4. Кенгайтирилган ноаниқликни (k=2) кўрсатиш тартиби.\n5. Намуна шикастланган ёки шубҳали бўлса, синовни бошламасдан провайдерга хабар бериш (info@lmcpt.uz).\nСаволлар юзага келса, лаборатория уларни синовни бошлашдан олдин провайдерга юборади.",
